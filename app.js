@@ -3344,7 +3344,7 @@ async function sbSend(pid){const p=P(pid),ph=waNum(p.phone);if(!ph||ph.length<12
    5 minutes and when it comes back into view. When a newer version is out it shows a bar with a
    Refresh button, and refreshes by itself when it is safe: no form or dialog open, nothing being typed, and either the tab
    has just come back into view or no one has touched it for 2 minutes. */
-const APPV="20261229105729";
+const APPV="20261229112046";
 let UPD_NEW=false,UPD_ACT=Date.now();
 ["pointerdown","keydown","wheel","touchstart"].forEach(e=>addEventListener(e,()=>{UPD_ACT=Date.now()},{passive:true,capture:true}));
 async function updCheck(){if(UPD_NEW||APPV.startsWith("__"))return;try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(j&&j.v&&j.v!==APPV){UPD_NEW=true;updBar();updTry(false)}}catch(e){}}
@@ -4834,6 +4834,165 @@ const KN={
 const KN_PAT=[[/^(\d+) overdue$/,"$1 ತಡವಾಗಿದೆ"],[/^(\d+) due now$/,"$1 ಈಗ ಕೊಡಿ"],[/^(\d+) of (\d+)$/,"$2 ರಲ್ಲಿ $1"],[/^(\d+) of (\d+) in use$/,"$2 ರಲ್ಲಿ $1 ಬಳಕೆಯಲ್ಲಿ"],
  [/^(\d+) medicines? not sent to pharmacy yet: (.*)$/,"$1 ಔಷಧಿ ಇನ್ನೂ ಫಾರ್ಮಸಿಗೆ ಕಳುಹಿಸಿಲ್ಲ: $2"],[/^Nothing to give now: (.*)$/,"ಈಗ ಕೊಡಲು ಏನೂ ಇಲ್ಲ: $1"],
  [/^Due (₹[\d,]+)$/,"ಬಾಕಿ $1"],[/^No expenses entered for (.*)\.$/,"$1 ಕ್ಕೆ ಯಾವುದೇ ಖರ್ಚು ದಾಖಲಾಗಿಲ್ಲ."],[/^· added by (.*)$/,"· ಸೇರಿಸಿದವರು $1"],[/^Date \*$/,"ದಿನಾಂಕ *"],[/^Expense of (₹[\d,]+) saved$/,"$1 ಖರ್ಚು ಉಳಿಸಲಾಗಿದೆ"],[/^Amount ₹ \*$/,"ಮೊತ್ತ ₹ *"],[/^Sent (.*) by (.*)$/,"ಕಳುಹಿಸಿದ್ದು $1 · $2"],[/^Given: (.*)$/,"ನೀಡಿದ್ದು: $1"],[/^Ward indents waiting, (\d+)$/,"ಕಾಯುತ್ತಿರುವ ವಾರ್ಡ್ ಇಂಡೆಂಟ್‌ಗಳು, $1"],[/^Counter sales today, (.*)$/,"ಇಂದಿನ ಕೌಂಟರ್ ಮಾರಾಟ, $1"],[/^Taken back: (.*)$/,"ಹಿಂಪಡೆದದ್ದು: $1"]];
+/* ---- Kannada, phase 1: reception screens. Only screen words. Stay English on purpose: bills and bill line
+   names (charges, services, rates), treatment, vitals, clinical notes, diagnoses, medicine, test and vaccine
+   names, ward names, patient and staff names. ---- */
+Object.assign(KN,{
+/* calls */
+"Pending call-backs and missed follow-ups, newborns first.":"ಮರಳಿ ಕರೆ ಮಾಡಬೇಕಾದವರು ಮತ್ತು ತಪ್ಪಿದ ಫಾಲೋ-ಅಪ್‌ಗಳು, ನವಜಾತ ಶಿಶುಗಳು ಮೊದಲು.",
+"Nobody to call back.":"ಮರಳಿ ಕರೆ ಮಾಡಬೇಕಾದವರು ಯಾರೂ ಇಲ್ಲ.",
+"Log every incoming call: caller, phone, reason and whether a call-back is needed.":"ಬರುವ ಪ್ರತಿ ಕರೆಯನ್ನು ದಾಖಲಿಸಿ: ಕರೆ ಮಾಡಿದವರು, ಫೋನ್, ಕಾರಣ ಮತ್ತು ಮರಳಿ ಕರೆ ಬೇಕೇ.",
+"Yes":"ಹೌದು","No":"ಇಲ್ಲ","Log a phone call":"ಫೋನ್ ಕರೆ ದಾಖಲಿಸಿ","Caller name *":"ಕರೆ ಮಾಡಿದವರ ಹೆಸರು *","Phone *":"ಫೋನ್ *",
+"Patient (if registered)":"ರೋಗಿ (ನೋಂದಣಿ ಆಗಿದ್ದರೆ)","Reason":"ಕಾರಣ","Appointment":"ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್","Timings / fees":"ಸಮಯ / ಶುಲ್ಕ",
+"Report enquiry":"ರಿಪೋರ್ಟ್ ವಿಚಾರಣೆ","Vaccination":"ಲಸಿಕೆ","Symptoms – sent to doctor":"ರೋಗಲಕ್ಷಣ – ವೈದ್ಯರಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ","Referral":"ರೆಫರಲ್",
+"Call-back needed":"ಮರಳಿ ಕರೆ ಬೇಕು","UHID or name":"UHID ಅಥವಾ ಹೆಸರು",
+"Called back, informed":"ಮರಳಿ ಕರೆ ಮಾಡಿ ತಿಳಿಸಲಾಗಿದೆ","Will come tomorrow":"ನಾಳೆ ಬರುತ್ತಾರೆ","Number not reachable":"ನಂಬರ್ ಸಿಗುತ್ತಿಲ್ಲ","Report ready, informed parent":"ರಿಪೋರ್ಟ್ ಸಿದ್ಧ, ಪೋಷಕರಿಗೆ ತಿಳಿಸಲಾಗಿದೆ",
+/* close my shift */
+"Shift date":"ಶಿಫ್ಟ್ ದಿನಾಂಕ","Night":"ರಾತ್ರಿ","cash that should be in the drawer":"ಡ್ರಾಯರ್‌ನಲ್ಲಿ ಇರಬೇಕಾದ ನಗದು","cash refunds given":"ನಗದು ಮರುಪಾವತಿ ನೀಡಿದ್ದು",
+"expenses paid from cash":"ನಗದಿನಿಂದ ಪಾವತಿಸಿದ ಖರ್ಚು","payments":"ಪಾವತಿಗಳು","No payments in this shift yet.":"ಈ ಶಿಫ್ಟ್‌ನಲ್ಲಿ ಇನ್ನೂ ಪಾವತಿ ಇಲ್ಲ.",
+"Count the cash in the drawer and enter how many of each note. UPI, cashless and scheme payments don't need counting.":"ಡ್ರಾಯರ್‌ನ ನಗದು ಎಣಿಸಿ, ಪ್ರತಿ ನೋಟು ಎಷ್ಟಿದೆ ಎಂದು ನಮೂದಿಸಿ. UPI, ಕ್ಯಾಶ್‌ಲೆಸ್ ಮತ್ತು ಯೋಜನೆಯ ಪಾವತಿಗಳನ್ನು ಎಣಿಸುವ ಅಗತ್ಯವಿಲ್ಲ.",
+"₹500 notes":"₹500 ನೋಟುಗಳು","₹200 notes":"₹200 ನೋಟುಗಳು","₹100 notes":"₹100 ನೋಟುಗಳು","₹50 notes":"₹50 ನೋಟುಗಳು","₹20 notes":"₹20 ನೋಟುಗಳು","₹10 notes":"₹10 ನೋಟುಗಳು",
+"Coins and ₹1–5 notes (total ₹)":"ನಾಣ್ಯಗಳು ಮತ್ತು ₹1–5 ನೋಟುಗಳು (ಒಟ್ಟು ₹)","should be":"ಇರಬೇಕಾದದ್ದು","counted":"ಎಣಿಸಿದ್ದು","matched":"ಸರಿಹೊಂದಿದೆ",
+"Reason for any difference":"ವ್ಯತ್ಯಾಸ ಇದ್ದರೆ ಕಾರಣ","Cash handed over to":"ನಗದು ಯಾರಿಗೆ ಹಸ್ತಾಂತರಿಸಿದ್ದು","Submit closing":"ಶಿಫ್ಟ್ ಮುಕ್ತಾಯ ಸಲ್ಲಿಸಿ",
+"e.g. Dr. Prashanth Teggi / night receptionist":"ಉದಾ. ಡಾ. ಪ್ರಶಾಂತ್ ತೆಗ್ಗಿ / ರಾತ್ರಿ ರಿಸೆಪ್ಷನಿಸ್ಟ್",
+"Expense paid from cash":"ನಗದಿನಿಂದ ಪಾವತಿಸಿದ ಖರ್ಚು","Amount (₹) *":"ಮೊತ್ತ (₹) *","For":"ಯಾವುದಕ್ಕೆ","Tea / snacks":"ಟೀ / ತಿಂಡಿ","Cleaning & housekeeping":"ಸ್ವಚ್ಛತೆ ಮತ್ತು ಹೌಸ್‌ಕೀಪಿಂಗ್",
+"Transport / courier":"ಸಾರಿಗೆ / ಕೊರಿಯರ್","Local purchase (medicines / consumables)":"ಸ್ಥಳೀಯ ಖರೀದಿ (ಔಷಧಿ / ಬಳಕೆ ವಸ್ತುಗಳು)","Staff advance":"ಸಿಬ್ಬಂದಿ ಮುಂಗಡ",
+"Salary":"ಸಂಬಳ","Doctor payout":"ವೈದ್ಯರ ಪಾವತಿ","Details":"ವಿವರಗಳು","e.g. 6 teas, courier to Bagalkot lab":"ಉದಾ. 6 ಟೀ, ಬಾಗಲಕೋಟೆ ಲ್ಯಾಬ್‌ಗೆ ಕೊರಿಯರ್","shop / person":"ಅಂಗಡಿ / ವ್ಯಕ್ತಿ",
+/* follow-ups */
+"Add follow-up":"ಫಾಲೋ-ಅಪ್ ಸೇರಿಸಿ","Missed":"ತಪ್ಪಿದವು","This week":"ಈ ವಾರ","Later":"ನಂತರ","Nothing here.":"ಇಲ್ಲಿ ಏನೂ ಇಲ್ಲ.","Find patient *":"ರೋಗಿಯನ್ನು ಹುಡುಕಿ *",
+"New patient":"ಹೊಸ ರೋಗಿ","Continue":"ಮುಂದುವರಿಸಿ","UHID, name or phone":"UHID, ಹೆಸರು ಅಥವಾ ಫೋನ್","Follow-up for":"ಫಾಲೋ-ಅಪ್ ಯಾರಿಗೆ",
+"Review dates from OPD and discharge are added here automatically. A follow-up closes by itself when the child gets an OPD token.":"OPD ಮತ್ತು ಡಿಸ್ಚಾರ್ಜ್‌ನ ಮರುಭೇಟಿ ದಿನಾಂಕಗಳು ಇಲ್ಲಿ ತಾನಾಗಿ ಸೇರುತ್ತವೆ. ಮಗುವಿಗೆ OPD ಟೋಕನ್ ಮಾಡಿದಾಗ ಫಾಲೋ-ಅಪ್ ತಾನಾಗಿ ಮುಗಿಯುತ್ತದೆ.",
+"Review":"ಮರುಭೇಟಿ","Post-discharge":"ಡಿಸ್ಚಾರ್ಜ್ ನಂತರ","Vaccine":"ಲಸಿಕೆ","Newborn jaundice check":"ನವಜಾತ ಕಾಮಾಲೆ ಪರೀಕ್ಷೆ","Weight check":"ತೂಕ ಪರೀಕ್ಷೆ","Lab report":"ಲ್ಯಾಬ್ ರಿಪೋರ್ಟ್",
+"Due date *":"ನಿಗದಿತ ದಿನಾಂಕ *","Note (non-clinical)":"ಟಿಪ್ಪಣಿ (ಕ್ಲಿನಿಕಲ್ ಅಲ್ಲದ)",
+/* IPD list, bed board, OPD */
+"All doctors":"ಎಲ್ಲಾ ವೈದ್ಯರು","IP no":"IP ಸಂಖ್ಯೆ","Mobile":"ಮೊಬೈಲ್","Age / sex":"ವಯಸ್ಸು / ಲಿಂಗ","Days":"ದಿನಗಳು","Name, UHID, IP no, phone":"ಹೆಸರು, UHID, IP ಸಂಖ್ಯೆ, ಫೋನ್",
+"For patients in the ward, \"due\" is the running bed, doctor, nursing, equipment and unbilled lab/service charges minus advances. Medicines are on the pharmacy account.":"ವಾರ್ಡ್‌ನಲ್ಲಿರುವ ರೋಗಿಗಳಿಗೆ \"ಬಾಕಿ\" ಎಂದರೆ ಬೆಡ್, ವೈದ್ಯರು, ನರ್ಸಿಂಗ್, ಉಪಕರಣ ಮತ್ತು ಬಿಲ್ ಆಗದ ಲ್ಯಾಬ್/ಸೇವಾ ಶುಲ್ಕಗಳಿಂದ ಮುಂಗಡ ಕಳೆದ ಮೊತ್ತ. ಔಷಧಿಗಳು ಫಾರ್ಮಸಿ ಖಾತೆಯಲ್ಲಿ ಇರುತ್ತವೆ.",
+"Admit patient":"ರೋಗಿಯನ್ನು ದಾಖಲಿಸಿ","Cashless / scheme":"ಕ್ಯಾಶ್‌ಲೆಸ್ / ಯೋಜನೆ","Due: running charges more than the advance":"ಬಾಕಿ: ನಡೆಯುತ್ತಿರುವ ಶುಲ್ಕ ಮುಂಗಡಕ್ಕಿಂತ ಹೆಚ್ಚು",
+"Search bed, name, UHID, IP no":"ಬೆಡ್, ಹೆಸರು, UHID, IP ಸಂಖ್ಯೆ ಹುಡುಕಿ","Hide names":"ಹೆಸರು ಮರೆಮಾಡಿ","Exit TV mode":"TV ಮೋಡ್‌ನಿಂದ ಹೊರಬನ್ನಿ","Now:":"ಈಗ:",
+"Free and ready":"ಖಾಲಿ ಮತ್ತು ಸಿದ್ಧ","Admit a patient to this bed":"ಈ ಬೆಡ್‌ಗೆ ರೋಗಿಯನ್ನು ದಾಖಲಿಸಿ","Bed status":"ಬೆಡ್ ಸ್ಥಿತಿ","Cleaning":"ಸ್ವಚ್ಛಗೊಳಿಸುತ್ತಿದೆ","Reserved":"ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ",
+"Not in use (repair, no staff…)":"ಬಳಕೆಯಲ್ಲಿಲ್ಲ (ದುರಸ್ತಿ, ಸಿಬ್ಬಂದಿ ಇಲ್ಲ…)","e.g. Reserved for Dr. Patil's patient, 4 PM":"ಉದಾ. ಡಾ. ಪಾಟೀಲರ ರೋಗಿಗೆ ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ, ಸಂಜೆ 4",
+"hospital collection":"ಆಸ್ಪತ್ರೆ ಸಂಗ್ರಹ","pharmacy collection":"ಫಾರ್ಮಸಿ ಸಂಗ್ರಹ","Print prescription":"ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಪ್ರಿಂಟ್","Search token, name, UHID, phone":"ಟೋಕನ್, ಹೆಸರು, UHID, ಫೋನ್ ಹುಡುಕಿ",
+"Bed":"ಬೆಡ್","Discharge readiness":"ಡಿಸ್ಚಾರ್ಜ್ ಸಿದ್ಧತೆ","Not started":"ಶುರುವಾಗಿಲ್ಲ","Drafted":"ಕರಡು ಆಗಿದೆ","Reviewed":"ಪರಿಶೀಲಿಸಲಾಗಿದೆ","Signed":"ಸಹಿ ಆಗಿದೆ",
+"Pharmacy returns done":"ಫಾರ್ಮಸಿ ಹಿಂತಿರುಗಿಸುವಿಕೆ ಮುಗಿದಿದೆ","Summary not started":"ಸಾರಾಂಶ ಶುರುವಾಗಿಲ್ಲ","Lab report pending":"ಲ್ಯಾಬ್ ರಿಪೋರ್ಟ್ ಬಾಕಿ","Pharmacy returns":"ಫಾರ್ಮಸಿ ಹಿಂತಿರುಗಿಸುವಿಕೆ",
+"Final bill not made":"ಅಂತಿಮ ಬಿಲ್ ಮಾಡಿಲ್ಲ","Not today":"ಇಂದು ಅಲ್ಲ","Discharge summary":"ಡಿಸ್ಚಾರ್ಜ್ ಸಾರಾಂಶ",
+/* admission form */
+"IP number *":"IP ಸಂಖ್ಯೆ *","Admission date *":"ದಾಖಲಾತಿ ದಿನಾಂಕ *","Weight (kg)":"ತೂಕ (kg)","Came from":"ಎಲ್ಲಿಂದ ಬಂದರು","Emergency":"ತುರ್ತು","Referred in":"ರೆಫರ್ ಆಗಿ ಬಂದವರು",
+"Born here":"ಇಲ್ಲೇ ಜನಿಸಿದ್ದು","Referring doctor (if referred)":"ರೆಫರ್ ಮಾಡಿದ ವೈದ್ಯರು (ರೆಫರ್ ಆಗಿದ್ದರೆ)","Ayushman Bharat – Arogya Karnataka":"ಆಯುಷ್ಮಾನ್ ಭಾರತ್ – ಆರೋಗ್ಯ ಕರ್ನಾಟಕ",
+"Private insurance":"ಖಾಸಗಿ ವಿಮೆ","Advance ₹":"ಮುಂಗಡ ₹","Advance paid by":"ಮುಂಗಡ ಪಾವತಿ ವಿಧಾನ","New names are added":"ಹೊಸ ಹೆಸರುಗಳು ಸೇರುತ್ತವೆ","Print advance receipt":"ಮುಂಗಡ ರಸೀದಿ ಪ್ರಿಂಟ್",
+"Shift to *":"ಎಲ್ಲಿಗೆ ವರ್ಗಾಯಿಸಬೇಕು *","Now in":"ಈಗ ಇರುವುದು",
+"The patient shows in the new ward at once. The old bed is freed. Ward history prints on the discharge summary. Check bed charges on the final bill if rates differ.":"ರೋಗಿ ತಕ್ಷಣ ಹೊಸ ವಾರ್ಡ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತಾರೆ. ಹಳೆಯ ಬೆಡ್ ಖಾಲಿಯಾಗುತ್ತದೆ. ವಾರ್ಡ್ ಇತಿಹಾಸ ಡಿಸ್ಚಾರ್ಜ್ ಸಾರಾಂಶದಲ್ಲಿ ಪ್ರಿಂಟ್ ಆಗುತ್ತದೆ. ದರ ಬೇರೆಯಾದರೆ ಅಂತಿಮ ಬಿಲ್‌ನಲ್ಲಿ ಬೆಡ್ ಶುಲ್ಕ ಪರಿಶೀಲಿಸಿ.",
+/* lab (reception side) */
+"To collect":"ಸಂಗ್ರಹಿಸಬೇಕು","Search patient, UHID, test or lab number":"ರೋಗಿ, UHID, ಪರೀಕ್ಷೆ ಅಥವಾ ಲ್ಯಾಬ್ ಸಂಖ್ಯೆ ಹುಡುಕಿ","Sample":"ಮಾದರಿ","Time *":"ಸಮಯ *",
+"Send to outside lab (leave blank if done here)":"ಹೊರಗಿನ ಲ್ಯಾಬ್‌ಗೆ ಕಳುಹಿಸಿ (ಇಲ್ಲೇ ಮಾಡಿದರೆ ಖಾಲಿ ಬಿಡಿ)","Print sample label":"ಮಾದರಿ ಲೇಬಲ್ ಪ್ರಿಂಟ್","Sample collected":"ಮಾದರಿ ಸಂಗ್ರಹಿಸಲಾಗಿದೆ",
+"Tests":"ಪರೀಕ್ಷೆಗಳು","Other test":"ಇತರ ಪರೀಕ್ಷೆ","Order":"ಆದೇಶಿಸಿ","Tap the tests to order":"ಆದೇಶಿಸಬೇಕಾದ ಪರೀಕ್ಷೆಗಳನ್ನು ಒತ್ತಿ","Note to lab":"ಲ್ಯಾಬ್‌ಗೆ ಟಿಪ್ಪಣಿ","Send to lab":"ಲ್ಯಾಬ್‌ಗೆ ಕಳುಹಿಸಿ",
+"reported":"ರಿಪೋರ್ಟ್ ಆಗಿದೆ","ordered":"ಆದೇಶಿಸಲಾಗಿದೆ","collected":"ಸಂಗ್ರಹಿಸಲಾಗಿದೆ",
+/* patient page */
+"OPD token":"OPD ಟೋಕನ್","Back":"ಹಿಂದೆ","Edit details":"ವಿವರ ಬದಲಿಸಿ","No WhatsApp consent":"ವಾಟ್ಸಾಪ್ ಒಪ್ಪಿಗೆ ಇಲ್ಲ","No WhatsApp consent – call":"ವಾಟ್ಸಾಪ್ ಒಪ್ಪಿಗೆ ಇಲ್ಲ – ಕರೆ ಮಾಡಿ",
+"Registration details":"ನೋಂದಣಿ ವಿವರಗಳು","Father / husband":"ತಂದೆ / ಪತಿ","Guardian":"ಪಾಲಕರು","Address":"ವಿಳಾಸ","Order tests":"ಪರೀಕ್ಷೆ ಆದೇಶಿಸಿ","Final bill":"ಅಂತಿಮ ಬಿಲ್",
+"Pharmacy sale":"ಫಾರ್ಮಸಿ ಮಾರಾಟ","Vaccines given":"ನೀಡಿದ ಲಸಿಕೆಗಳು","Sell package":"ಪ್ಯಾಕೇಜ್ ಮಾರಾಟ","Follow-up":"ಫಾಲೋ-ಅಪ್","Print label":"ಲೇಬಲ್ ಪ್ರಿಂಟ್","OPD visits":"OPD ಭೇಟಿಗಳು",
+"Ward stay":"ವಾರ್ಡ್ ವಾಸ","Growth":"ಬೆಳವಣಿಗೆ","Open IPD page":"IPD ಪುಟ ತೆರೆಯಿರಿ","Make bill":"ಬಿಲ್ ಮಾಡಿ","No OPD visits yet.":"ಇನ್ನೂ OPD ಭೇಟಿ ಇಲ್ಲ.",
+"Edit patient":"ರೋಗಿ ವಿವರ ಬದಲಿಸಿ","No existing patient matches.":"ಹೊಂದುವ ರೋಗಿ ಯಾರೂ ಇಲ್ಲ.","Save changes":"ಬದಲಾವಣೆ ಉಳಿಸಿ",
+/* registration */
+"Patient registration":"ರೋಗಿ ನೋಂದಣಿ","Registration date":"ನೋಂದಣಿ ದಿನಾಂಕ","Patient details":"ರೋಗಿಯ ವಿವರಗಳು","Title":"ಶೀರ್ಷಿಕೆ","First name *":"ಮೊದಲ ಹೆಸರು *",
+"Surname":"ಅಡ್ಡಹೆಸರು","Father / husband name":"ತಂದೆ / ಪತಿಯ ಹೆಸರು","Date of birth *":"ಜನ್ಮ ದಿನಾಂಕ *","DOB":"ಜನ್ಮ ದಿನಾಂಕ","Age":"ವಯಸ್ಸು","Years":"ವರ್ಷ","Months":"ತಿಂಗಳು",
+"Gender *":"ಲಿಂಗ *","Male":"ಗಂಡು","Female":"ಹೆಣ್ಣು","Blood group":"ರಕ್ತದ ಗುಂಪು","Language":"ಭಾಷೆ","Kannada":"ಕನ್ನಡ","English":"ಇಂಗ್ಲಿಷ್","Hindi":"ಹಿಂದಿ","Marathi":"ಮರಾಠಿ","Urdu":"ಉರ್ದು","Telugu":"ತೆಲುಗು",
+"Guardian relation":"ಪಾಲಕರ ಸಂಬಂಧ","Father":"ತಂದೆ","Mother":"ತಾಯಿ","Husband":"ಪತಿ","Grandparent":"ಅಜ್ಜ / ಅಜ್ಜಿ","Guardian name":"ಪಾಲಕರ ಹೆಸರು","Allergies":"ಅಲರ್ಜಿಗಳು",
+"Shown in red on every screen for this patient":"ಈ ರೋಗಿಯ ಪ್ರತಿ ಪರದೆಯಲ್ಲಿ ಕೆಂಪು ಬಣ್ಣದಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ","Newborn details":"ನವಜಾತ ಶಿಶುವಿನ ವಿವರ","Gestation at birth":"ಜನನದ ಗರ್ಭಾವಧಿ",
+"weeks":"ವಾರಗಳು","Time of birth":"ಜನನದ ಸಮಯ","Birth weight":"ಜನನ ತೂಕ","Mother's record":"ತಾಯಿಯ ದಾಖಲೆ","Contact and address":"ಸಂಪರ್ಕ ಮತ್ತು ವಿಳಾಸ","Mobile number *":"ಮೊಬೈಲ್ ಸಂಖ್ಯೆ *",
+"Alternate mobile":"ಇನ್ನೊಂದು ಮೊಬೈಲ್","House / street":"ಮನೆ / ರಸ್ತೆ","Area / landmark":"ಪ್ರದೇಶ / ಗುರುತು","Village / town":"ಗ್ರಾಮ / ಪಟ್ಟಣ","Taluk":"ತಾಲೂಕು","District":"ಜಿಲ್ಲೆ","Pincode":"ಪಿನ್‌ಕೋಡ್",
+"WhatsApp reminders":"ವಾಟ್ಸಾಪ್ ನೆನಪೋಲೆಗಳು","Parent agrees to reminders":"ನೆನಪೋಲೆಗಳಿಗೆ ಪೋಷಕರ ಒಪ್ಪಿಗೆ","Share with referring doctor":"ರೆಫರ್ ಮಾಡಿದ ವೈದ್ಯರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ",
+"Parent agrees to updates":"ಮಾಹಿತಿ ಹಂಚಿಕೆಗೆ ಪೋಷಕರ ಒಪ್ಪಿಗೆ","Payment by":"ಪಾವತಿ ವಿಧಾನ","Arogya Karnataka (Ayushman Bharat)":"ಆರೋಗ್ಯ ಕರ್ನಾಟಕ (ಆಯುಷ್ಮಾನ್ ಭಾರತ್)","Insurance":"ವಿಮೆ",
+"Other scheme":"ಇತರ ಯೋಜನೆ","Insurer / scheme name":"ವಿಮಾ ಕಂಪನಿ / ಯೋಜನೆಯ ಹೆಸರು","Card / policy number":"ಕಾರ್ಡ್ / ಪಾಲಿಸಿ ಸಂಖ್ಯೆ","Valid till":"ಮಾನ್ಯತೆ ಅವಧಿ","Referral details":"ರೆಫರಲ್ ವಿವರ",
+"How they came":"ಹೇಗೆ ಬಂದರು","Self / walk-in":"ಸ್ವಂತವಾಗಿ ಬಂದವರು","Hospital":"ಆಸ್ಪತ್ರೆ","ASHA / Anganwadi":"ಆಶಾ / ಅಂಗನವಾಡಿ","Old patient":"ಹಳೆಯ ರೋಗಿ","Social media":"ಸಾಮಾಜಿಕ ಜಾಲತಾಣ",
+"Referring doctor":"ರೆಫರ್ ಮಾಡಿದ ವೈದ್ಯರು","Clinic / hospital":"ಕ್ಲಿನಿಕ್ / ಆಸ್ಪತ್ರೆ","Place":"ಊರು","Doctor's mobile":"ವೈದ್ಯರ ಮೊಬೈಲ್","ID and flags":"ಗುರುತು ಮತ್ತು ಸೂಚನೆಗಳು","ID type":"ಗುರುತಿನ ವಿಧ",
+"ABHA number":"ABHA ಸಂಖ್ಯೆ","Aadhaar (last 4 digits only)":"ಆಧಾರ್ (ಕೊನೆಯ 4 ಅಂಕಿ ಮಾತ್ರ)","ID number":"ಗುರುತಿನ ಸಂಖ್ಯೆ","Handle with care":"ಎಚ್ಚರಿಕೆಯಿಂದ ನೋಡಿಕೊಳ್ಳಿ","Matching patients":"ಹೊಂದುವ ರೋಗಿಗಳು",
+"Type a name or mobile number to check for an existing file.":"ಹಳೆಯ ಫೈಲ್ ಇದೆಯೇ ನೋಡಲು ಹೆಸರು ಅಥವಾ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಟೈಪ್ ಮಾಡಿ.","Fields marked * are needed.":"* ಗುರುತಿನ ಸ್ಥಳಗಳು ಕಡ್ಡಾಯ.",
+"Label print":"ಲೇಬಲ್ ಪ್ರಿಂಟ್","Need to verify details":"ವಿವರ ಪರಿಶೀಲಿಸಬೇಕು","Add patient":"ರೋಗಿಯನ್ನು ಸೇರಿಸಿ","Leave empty if none known":"ಗೊತ್ತಿಲ್ಲದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ",
+"Type her UHID or name":"ಅವರ UHID ಅಥವಾ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ","Pick a saved doctor or type a new name":"ಉಳಿಸಿದ ವೈದ್ಯರನ್ನು ಆರಿಸಿ ಅಥವಾ ಹೊಸ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ","Search name, UHID, phone, village":"ಹೆಸರು, UHID, ಫೋನ್, ಗ್ರಾಮ ಹುಡುಕಿ",
+/* OPD token */
+"New file":"ಹೊಸ ಫೈಲ್","New OPD":"ಹೊಸ OPD","Visiting doctor OPD":"ಭೇಟಿ ವೈದ್ಯರ OPD","Review (free)":"ಮರುಭೇಟಿ (ಉಚಿತ)","Referring doctor (if any)":"ರೆಫರ್ ಮಾಡಿದ ವೈದ್ಯರು (ಇದ್ದರೆ)",
+"After saving":"ಉಳಿಸಿದ ನಂತರ","Print fee receipt":"ಶುಲ್ಕ ರಸೀದಿ ಪ್ರಿಂಟ್","First visit":"ಮೊದಲ ಭೇಟಿ",
+/* billing screens (bill lines and printouts stay English) */
+"New bill":"ಹೊಸ ಬಿಲ್","7 days":"7 ದಿನ","30 days":"30 ದಿನ","90 days":"90 ದಿನ","Ward charges":"ವಾರ್ಡ್ ಶುಲ್ಕ","Make final bill":"ಅಂತಿಮ ಬಿಲ್ ಮಾಡಿ",
+"Admitted patients, charges added since admission":"ದಾಖಲಾದ ರೋಗಿಗಳು, ದಾಖಲಾದಾಗಿನಿಂದ ಸೇರಿದ ಶುಲ್ಕ","These are picked up automatically by the final bill.":"ಇವು ಅಂತಿಮ ಬಿಲ್‌ನಲ್ಲಿ ತಾನಾಗಿ ಸೇರುತ್ತವೆ.",
+"The IPD final bill can be made only after lab, services and pharmacy have no dues.":"ಲ್ಯಾಬ್, ಸೇವೆ ಮತ್ತು ಫಾರ್ಮಸಿಯಲ್ಲಿ ಬಾಕಿ ಇಲ್ಲದಿದ್ದಾಗ ಮಾತ್ರ IPD ಅಂತಿಮ ಬಿಲ್ ಮಾಡಬಹುದು.",
+"✗ Lab & services not billed":"✗ ಲ್ಯಾಬ್ ಮತ್ತು ಸೇವೆ ಬಿಲ್ ಆಗಿಲ್ಲ","Make lab & services bill":"ಲ್ಯಾಬ್ ಮತ್ತು ಸೇವಾ ಬಿಲ್ ಮಾಡಿ","When everything is cleared, tap Make final bill again.":"ಎಲ್ಲಾ ಬಾಕಿ ತೀರಿದ ನಂತರ ಮತ್ತೆ ಅಂತಿಮ ಬಿಲ್ ಮಾಡಿ ಒತ್ತಿ.",
+"Print receipt":"ರಸೀದಿ ಪ್ರಿಂಟ್","Receive":"ಸ್ವೀಕರಿಸಿ","Enter how many come back. They go back into stock in the same batch. Only take back sealed, undamaged packs.":"ಎಷ್ಟು ಹಿಂತಿರುಗಿದವು ಎಂದು ನಮೂದಿಸಿ. ಅದೇ ಬ್ಯಾಚ್‌ನಲ್ಲಿ ಸ್ಟಾಕ್‌ಗೆ ಸೇರುತ್ತವೆ. ಸೀಲ್ ಇರುವ, ಹಾಳಾಗದ ಪ್ಯಾಕ್ ಮಾತ್ರ ಹಿಂಪಡೆಯಿರಿ.",
+"Refund by":"ಮರುಪಾವತಿ ವಿಧಾನ","Reduce what is due":"ಬಾಕಿ ಮೊತ್ತ ಕಡಿಮೆ ಮಾಡಿ","Daycare: came only for doses?":"ಡೇಕೇರ್: ಡೋಸ್‌ಗಾಗಿ ಮಾತ್ರ ಬಂದರೆ?","Total doses given":"ಒಟ್ಟು ನೀಡಿದ ಡೋಸ್",
+"Charges":"ಶುಲ್ಕಗಳು","Charge (type to search the rate list)":"ಶುಲ್ಕ (ದರ ಪಟ್ಟಿಯಲ್ಲಿ ಹುಡುಕಲು ಟೈಪ್ ಮಾಡಿ)","Head":"ವಿಭಾಗ","Date(s)":"ದಿನಾಂಕ(ಗಳು)","Rate ₹":"ದರ ₹",
+"Interim bill: printed for the family, not saved. Take payments as advances. Make the final bill after discharge.":"ಮಧ್ಯಂತರ ಬಿಲ್: ಕುಟುಂಬಕ್ಕೆ ಪ್ರಿಂಟ್ ಮಾಡಲು ಮಾತ್ರ, ಉಳಿಸುವುದಿಲ್ಲ. ಪಾವತಿಯನ್ನು ಮುಂಗಡವಾಗಿ ತೆಗೆದುಕೊಳ್ಳಿ. ಡಿಸ್ಚಾರ್ಜ್ ನಂತರ ಅಂತಿಮ ಬಿಲ್ ಮಾಡಿ.",
+"Print interim bill":"ಮಧ್ಯಂತರ ಬಿಲ್ ಪ್ರಿಂಟ್","Interim bill":"ಮಧ್ಯಂತರ ಬಿಲ್","Change any line.":"ಯಾವುದೇ ಸಾಲನ್ನು ಬದಲಿಸಬಹುದು.","Paid now ₹":"ಈಗ ಪಾವತಿಸಿದ್ದು ₹","Fully paid":"ಪೂರ್ಣ ಪಾವತಿ",
+"Saves the bill, makes it final (no more edits) and opens the print":"ಬಿಲ್ ಉಳಿಸಿ ಅಂತಿಮಗೊಳಿಸುತ್ತದೆ (ಮತ್ತೆ ಬದಲಿಸಲಾಗದು) ಮತ್ತು ಪ್ರಿಂಟ್ ತೆರೆಯುತ್ತದೆ",
+"Lab & services bill":"ಲ್ಯಾಬ್ ಮತ್ತು ಸೇವಾ ಬಿಲ್","Add service":"ಸೇವೆ ಸೇರಿಸಿ","TPA / cashless":"TPA / ಕ್ಯಾಶ್‌ಲೆಸ್","Service *":"ಸೇವೆ *","If other, name it":"ಇತರ ಆದರೆ ಹೆಸರು ಬರೆಯಿರಿ",
+"Quantity / days *":"ಪ್ರಮಾಣ / ದಿನಗಳು *","Services given":"ನೀಡಿದ ಸೇವೆಗಳು","Times / days":"ಬಾರಿ / ದಿನಗಳು","Add another service":"ಇನ್ನೊಂದು ಸೇವೆ ಸೇರಿಸಿ","Add to bill":"ಬಿಲ್‌ಗೆ ಸೇರಿಸಿ",
+"Nothing waiting. Services and tests added here go straight to the bill.":"ಏನೂ ಬಾಕಿ ಇಲ್ಲ. ಇಲ್ಲಿ ಸೇರಿಸಿದ ಸೇವೆ ಮತ್ತು ಪರೀಕ್ಷೆಗಳು ನೇರವಾಗಿ ಬಿಲ್‌ಗೆ ಸೇರುತ್ತವೆ.",
+"Medicines":"ಔಷಧಿಗಳು","Type a few letters and pick from the list. Earliest expiry comes first; expired batches are hidden.":"ಕೆಲವು ಅಕ್ಷರ ಟೈಪ್ ಮಾಡಿ ಪಟ್ಟಿಯಿಂದ ಆರಿಸಿ. ಬೇಗ ಅವಧಿ ಮುಗಿಯುವುದು ಮೊದಲು ಬರುತ್ತದೆ; ಅವಧಿ ಮುಗಿದ ಬ್ಯಾಚ್ ಕಾಣಿಸುವುದಿಲ್ಲ.",
+"Medicine · batch · expiry · stock · MRP":"ಔಷಧಿ · ಬ್ಯಾಚ್ · ಅವಧಿ · ಸ್ಟಾಕ್ · MRP","Card":"ಕಾರ್ಡ್","Pay at discharge / later":"ಡಿಸ್ಚಾರ್ಜ್ ವೇಳೆ / ನಂತರ ಪಾವತಿ","Print the bill now":"ಈಗಲೇ ಬಿಲ್ ಪ್ರಿಂಟ್ ಮಾಡಿ","Save sale":"ಮಾರಾಟ ಉಳಿಸಿ",
+/* TPA */
+"Cashless insurance and government scheme claims, from pre-authorisation to payment.":"ಕ್ಯಾಶ್‌ಲೆಸ್ ವಿಮೆ ಮತ್ತು ಸರ್ಕಾರಿ ಯೋಜನೆಯ ಕ್ಲೇಮ್‌ಗಳು, ಪ್ರೀ-ಆಥರೈಸೇಶನ್‌ನಿಂದ ಪಾವತಿಯವರೆಗೆ.",
+"New claim":"ಹೊಸ ಕ್ಲೇಮ್","open claims":"ತೆರೆದ ಕ್ಲೇಮ್‌ಗಳು","approved, not yet received":"ಅನುಮೋದಿತ, ಇನ್ನೂ ಬಂದಿಲ್ಲ","need follow-up":"ಫಾಲೋ-ಅಪ್ ಬೇಕು","received this month":"ಈ ತಿಂಗಳು ಬಂದದ್ದು",
+"Waiting for payment":"ಪಾವತಿಗೆ ಕಾಯುತ್ತಿದೆ","Needs follow-up":"ಫಾಲೋ-ಅಪ್ ಬೇಕು","Settled":"ಇತ್ಯರ್ಥವಾಗಿದೆ","No claims here.":"ಇಲ್ಲಿ ಕ್ಲೇಮ್ ಇಲ್ಲ.","New claim: choose the admission":"ಹೊಸ ಕ್ಲೇಮ್: ದಾಖಲಾತಿಯನ್ನು ಆರಿಸಿ","Next":"ಮುಂದೆ",
+"Follow-up is flagged when a pre-auth has no reply for 7 days, a query is unanswered for 2 days, or a filed claim is unpaid after 30 days.":"ಪ್ರೀ-ಆಥ್‌ಗೆ 7 ದಿನ ಉತ್ತರ ಬಾರದಿದ್ದರೆ, ಪ್ರಶ್ನೆಗೆ 2 ದಿನ ಉತ್ತರಿಸದಿದ್ದರೆ, ಅಥವಾ ಸಲ್ಲಿಸಿದ ಕ್ಲೇಮ್ 30 ದಿನದಲ್ಲಿ ಪಾವತಿಯಾಗದಿದ್ದರೆ ಫಾಲೋ-ಅಪ್ ಎಂದು ಗುರುತಿಸಲಾಗುತ್ತದೆ.",
+"Claim":"ಕ್ಲೇಮ್","Amounts":"ಮೊತ್ತಗಳು","Documents":"ದಾಖಲೆಗಳು","Insurance (TPA)":"ವಿಮೆ (TPA)","Insurance (direct)":"ವಿಮೆ (ನೇರ)","Government scheme":"ಸರ್ಕಾರಿ ಯೋಜನೆ","Corporate":"ಕಾರ್ಪೊರೇಟ್",
+"Status":"ಸ್ಥಿತಿ","Pre-auth sent":"ಪ್ರೀ-ಆಥ್ ಕಳುಹಿಸಲಾಗಿದೆ","Query raised":"ಪ್ರಶ್ನೆ ಬಂದಿದೆ","Pre-auth approved":"ಪ್ರೀ-ಆಥ್ ಅನುಮೋದಿತ","Enhancement sent":"ಹೆಚ್ಚುವರಿ ಮನವಿ ಕಳುಹಿಸಲಾಗಿದೆ","Final approval":"ಅಂತಿಮ ಅನುಮೋದನೆ",
+"Claim filed":"ಕ್ಲೇಮ್ ಸಲ್ಲಿಸಲಾಗಿದೆ","Rejected":"ತಿರಸ್ಕರಿಸಲಾಗಿದೆ","Withdrawn":"ಹಿಂಪಡೆಯಲಾಗಿದೆ","Insurer / scheme *":"ವಿಮಾ ಕಂಪನಿ / ಯೋಜನೆ *","TPA (if any)":"TPA (ಇದ್ದರೆ)","Policy / card number":"ಪಾಲಿಸಿ / ಕಾರ್ಡ್ ಸಂಖ್ಯೆ",
+"Policy holder":"ಪಾಲಿಸಿದಾರರು","Pre-auth / claim number":"ಪ್ರೀ-ಆಥ್ / ಕ್ಲೇಮ್ ಸಂಖ್ಯೆ","TPA desk phone / email":"TPA ಡೆಸ್ಕ್ ಫೋನ್ / ಇಮೇಲ್","Note for this update":"ಈ ಅಪ್‌ಡೇಟ್‌ಗೆ ಟಿಪ್ಪಣಿ","Estimate sent ₹":"ಕಳುಹಿಸಿದ ಅಂದಾಜು ₹",
+"Pre-auth approved ₹":"ಪ್ರೀ-ಆಥ್ ಅನುಮೋದಿತ ₹","Final approval ₹":"ಅಂತಿಮ ಅನುಮೋದನೆ ₹","Total the insurer agreed to pay after discharge (pre-auth plus enhancements).":"ಡಿಸ್ಚಾರ್ಜ್ ನಂತರ ವಿಮಾ ಕಂಪನಿ ಪಾವತಿಸಲು ಒಪ್ಪಿದ ಒಟ್ಟು (ಪ್ರೀ-ಆಥ್ ಸೇರಿ ಹೆಚ್ಚುವರಿಗಳು).",
+"Final bill claimed ₹":"ಕ್ಲೇಮ್ ಮಾಡಿದ ಅಂತಿಮ ಬಿಲ್ ₹","No IPD final bill yet.":"ಇನ್ನೂ IPD ಅಂತಿಮ ಬಿಲ್ ಇಲ್ಲ.","Amount received ₹":"ಬಂದ ಮೊತ್ತ ₹","TDS deducted ₹":"ಕಡಿತವಾದ TDS ₹","UTR / cheque number":"UTR / ಚೆಕ್ ಸಂಖ್ಯೆ",
+"Received on":"ಬಂದ ದಿನಾಂಕ","Documents sent":"ಕಳುಹಿಸಿದ ದಾಖಲೆಗಳು","Pre-auth form":"ಪ್ರೀ-ಆಥ್ ಫಾರ್ಮ್","Insurance / scheme card":"ವಿಮೆ / ಯೋಜನೆ ಕಾರ್ಡ್","Patient ID proof":"ರೋಗಿಯ ಗುರುತಿನ ಪುರಾವೆ",
+"Doctor's notes":"ವೈದ್ಯರ ಟಿಪ್ಪಣಿಗಳು","Investigation reports":"ಪರೀಕ್ಷಾ ರಿಪೋರ್ಟ್‌ಗಳು","Pharmacy bills":"ಫಾರ್ಮಸಿ ಬಿಲ್‌ಗಳು","Signed claim form":"ಸಹಿ ಮಾಡಿದ ಕ್ಲೇಮ್ ಫಾರ್ಮ್","No updates yet.":"ಇನ್ನೂ ಅಪ್‌ಡೇಟ್ ಇಲ್ಲ.",
+"e.g. Query: ICP of day 2 asked. Sent on mail.":"ಉದಾ. ಪ್ರಶ್ನೆ: 2ನೇ ದಿನದ ICP ಕೇಳಿದ್ದಾರೆ. ಮೇಲ್‌ನಲ್ಲಿ ಕಳುಹಿಸಲಾಗಿದೆ.",
+/* referrals */
+"Register":"ರಿಜಿಸ್ಟರ್","Updates":"ಅಪ್‌ಡೇಟ್‌ಗಳು","Doctors":"ವೈದ್ಯರು","All months":"ಎಲ್ಲಾ ತಿಂಗಳು","Download list":"ಪಟ್ಟಿ ಡೌನ್‌ಲೋಡ್","Patient's place":"ರೋಗಿಯ ಊರು","Clinic, place":"ಕ್ಲಿನಿಕ್, ಊರು",
+"Came for":"ಬಂದ ಕಾರಣ","Discharged":"ಡಿಸ್ಚಾರ್ಜ್ ಆಗಿದೆ","Update sent":"ಅಪ್‌ಡೇಟ್ ಕಳುಹಿಸಲಾಗಿದೆ","No referrals yet.":"ಇನ್ನೂ ರೆಫರಲ್ ಇಲ್ಲ.","Search patient, doctor, place, IP no":"ರೋಗಿ, ವೈದ್ಯರು, ಊರು, IP ಸಂಖ್ಯೆ ಹುಡುಕಿ",
+/* approved replies */
+"Do not answer. Send to the duty doctor now.":"ಉತ್ತರಿಸಬೇಡಿ. ತಕ್ಷಣ ಡ್ಯೂಟಿ ವೈದ್ಯರಿಗೆ ಕಳುಹಿಸಿ.",
+"Newborn not feeding, very sleepy or cold":"ನವಜಾತ ಶಿಶು ಹಾಲು ಕುಡಿಯುತ್ತಿಲ್ಲ, ತುಂಬಾ ನಿದ್ದೆ ಅಥವಾ ತಣ್ಣಗಿದೆ","Fast or difficult breathing, chest pulling in, blue lips":"ವೇಗದ ಅಥವಾ ಕಷ್ಟದ ಉಸಿರಾಟ, ಎದೆ ಒಳಗೆಳೆಯುವುದು, ನೀಲಿ ತುಟಿ",
+"Fits or jerking":"ಫಿಟ್ಸ್ ಅಥವಾ ಸೆಳೆತ","Fever in a baby under 3 months, or very high fever":"3 ತಿಂಗಳೊಳಗಿನ ಮಗುವಿಗೆ ಜ್ವರ, ಅಥವಾ ತುಂಬಾ ಹೆಚ್ಚು ಜ್ವರ","Vomiting everything, blood in vomit or stool":"ತಿಂದದ್ದೆಲ್ಲಾ ವಾಂತಿ, ವಾಂತಿ ಅಥವಾ ಮಲದಲ್ಲಿ ರಕ್ತ",
+"Not waking up or not responding":"ಎಚ್ಚರವಾಗುತ್ತಿಲ್ಲ ಅಥವಾ ಸ್ಪಂದಿಸುತ್ತಿಲ್ಲ","Very few wet nappies, sunken eyes":"ತುಂಬಾ ಕಡಿಮೆ ಮೂತ್ರ, ಗುಳಿಬಿದ್ದ ಕಣ್ಣು","Injury, burn, poisoning or something swallowed":"ಗಾಯ, ಸುಟ್ಟಗಾಯ, ವಿಷ ಅಥವಾ ಏನನ್ನಾದರೂ ನುಂಗಿದ್ದು",
+"Copy English message":"ಇಂಗ್ಲಿಷ್ ಸಂದೇಶ ನಕಲಿಸಿ","Copy Kannada message":"ಕನ್ನಡ ಸಂದೇಶ ನಕಲಿಸಿ","No approved replies yet.":"ಇನ್ನೂ ಅನುಮೋದಿತ ಉತ್ತರಗಳಿಲ್ಲ.",
+"Only Dr. Teggi can add or change replies. Staff copy them as they are.":"ಉತ್ತರಗಳನ್ನು ಡಾ. ತೆಗ್ಗಿ ಮಾತ್ರ ಸೇರಿಸಬಹುದು ಅಥವಾ ಬದಲಿಸಬಹುದು. ಸಿಬ್ಬಂದಿ ಇದ್ದಂತೆಯೇ ನಕಲಿಸಬೇಕು.","Search replies":"ಉತ್ತರ ಹುಡುಕಿ",
+/* cross-referrals form */
+"Speciality *":"ವಿಭಾಗ *","Specialist *":"ತಜ್ಞರು *","Problem / question *":"ಸಮಸ್ಯೆ / ಪ್ರಶ್ನೆ *","How urgent":"ಎಷ್ಟು ತುರ್ತು","Routine":"ಸಾಮಾನ್ಯ","Within a week":"ಒಂದು ವಾರದೊಳಗೆ",
+"Note for the specialist":"ತಜ್ಞರಿಗೆ ಟಿಪ್ಪಣಿ","Add to cross-referrals":"ಕ್ರಾಸ್ ರೆಫರಲ್‌ಗೆ ಸೇರಿಸಿ",
+/* vaccines (vaccine names stay English) */
+"Record given":"ನೀಡಿದ್ದನ್ನು ದಾಖಲಿಸಿ","Doses given":"ನೀಡಿದ ಡೋಸ್‌ಗಳು","Other vaccine not in the list":"ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲದ ಇತರ ಲಸಿಕೆ","Date given *":"ನೀಡಿದ ದಿನಾಂಕ *","Batch no.":"ಬ್ಯಾಚ್ ಸಂಖ್ಯೆ",
+"Where":"ಎಲ್ಲಿ","Given here":"ಇಲ್ಲೇ ನೀಡಲಾಗಿದೆ","Given elsewhere":"ಬೇರೆಡೆ ನೀಡಲಾಗಿದೆ",
+"Children up to 16 years with doses due in the next 7 days or missed in the last 60 days, from date of birth and the schedule in Settings.":"ಜನ್ಮ ದಿನಾಂಕ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್ಸ್‌ನ ವೇಳಾಪಟ್ಟಿ ಆಧಾರದಲ್ಲಿ, ಮುಂದಿನ 7 ದಿನದಲ್ಲಿ ಡೋಸ್ ಬರಬೇಕಾದ ಅಥವಾ ಕಳೆದ 60 ದಿನದಲ್ಲಿ ತಪ್ಪಿದ 16 ವರ್ಷದೊಳಗಿನ ಮಕ್ಕಳು.",
+/* longer help lines */
+"Nothing running. Oxygen, HFNC, CPAP and ventilator charted under Breathing support are counted too.":"ಏನೂ ನಡೆಯುತ್ತಿಲ್ಲ. Breathing support ನಲ್ಲಿ ದಾಖಲಿಸಿದ ಆಮ್ಲಜನಕ, HFNC, CPAP ಮತ್ತು ವೆಂಟಿಲೇಟರ್ ಕೂಡ ಲೆಕ್ಕಕ್ಕೆ ಬರುತ್ತವೆ.",
+"Refer from an OPD visit or a ward patient (Refer to specialist), WhatsApp the specialist, book the date they give, then WhatsApp the family. After the visit, record the specialist's advice.":"OPD ಭೇಟಿ ಅಥವಾ ವಾರ್ಡ್ ರೋಗಿಯಿಂದ ರೆಫರ್ ಮಾಡಿ (ತಜ್ಞರಿಗೆ ರೆಫರ್), ತಜ್ಞರಿಗೆ ವಾಟ್ಸಾಪ್ ಮಾಡಿ, ಅವರು ಕೊಟ್ಟ ದಿನಾಂಕ ನಿಗದಿಪಡಿಸಿ, ನಂತರ ಕುಟುಂಬಕ್ಕೆ ವಾಟ್ಸಾಪ್ ಮಾಡಿ. ಭೇಟಿಯ ನಂತರ ತಜ್ಞರ ಸಲಹೆ ದಾಖಲಿಸಿ.",
+"Referring doctors get short clinical updates only, after the treating doctor approves and the parent has agreed. No payments are tracked against referrals.":"ಚಿಕಿತ್ಸೆ ನೀಡುವ ವೈದ್ಯರು ಅನುಮೋದಿಸಿ, ಪೋಷಕರು ಒಪ್ಪಿದ ನಂತರ ಮಾತ್ರ ರೆಫರ್ ಮಾಡಿದ ವೈದ್ಯರಿಗೆ ಚಿಕ್ಕ ಕ್ಲಿನಿಕಲ್ ಮಾಹಿತಿ ಹೋಗುತ್ತದೆ. ರೆಫರಲ್‌ಗಳಿಗೆ ಯಾವುದೇ ಪಾವತಿ ದಾಖಲಿಸುವುದಿಲ್ಲ.",
+"If a parent mentions any of these, give no advice on phone or WhatsApp. Tell them to come to emergency and inform the duty doctor at once.":"ಪೋಷಕರು ಇವುಗಳಲ್ಲಿ ಯಾವುದನ್ನಾದರೂ ಹೇಳಿದರೆ, ಫೋನ್ ಅಥವಾ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಯಾವುದೇ ಸಲಹೆ ಕೊಡಬೇಡಿ. ತುರ್ತು ವಿಭಾಗಕ್ಕೆ ಬರಲು ಹೇಳಿ ಮತ್ತು ತಕ್ಷಣ ಡ್ಯೂಟಿ ವೈದ್ಯರಿಗೆ ತಿಳಿಸಿ.",
+"Leave empty for the usual Daycare charge per day. If filled, the per-day Daycare line is removed and ₹200 per dose is billed instead.":"ದಿನಕ್ಕೆ ಸಾಮಾನ್ಯ Daycare ಶುಲ್ಕಕ್ಕಾಗಿ ಖಾಲಿ ಬಿಡಿ. ತುಂಬಿದರೆ ದಿನದ Daycare ಸಾಲು ತೆಗೆದು, ಪ್ರತಿ ಡೋಸ್‌ಗೆ ₹200 ಬಿಲ್ ಆಗುತ್ತದೆ.",
+"IPD charges only: ward days (split at each shift), doctor visits, nursing, equipment days and procedures. Both the admission and discharge day count. Lab tests, services and medicines are billed separately and must be cleared before the final IPD bill.":"IPD ಶುಲ್ಕ ಮಾತ್ರ: ವಾರ್ಡ್ ದಿನಗಳು (ಪ್ರತಿ ಶಿಫ್ಟ್‌ಗೆ ವಿಭಜಿಸಿ), ವೈದ್ಯರ ಭೇಟಿ, ನರ್ಸಿಂಗ್, ಉಪಕರಣ ದಿನಗಳು ಮತ್ತು ಪ್ರೊಸೀಜರ್‌ಗಳು. ದಾಖಲಾತಿ ಮತ್ತು ಡಿಸ್ಚಾರ್ಜ್ ದಿನ ಎರಡೂ ಲೆಕ್ಕಕ್ಕೆ ಬರುತ್ತವೆ. ಲ್ಯಾಬ್, ಸೇವೆ ಮತ್ತು ಔಷಧಿಗಳಿಗೆ ಪ್ರತ್ಯೇಕ ಬಿಲ್; ಅಂತಿಮ IPD ಬಿಲ್‌ಗೆ ಮೊದಲು ಅವು ತೀರಿರಬೇಕು.",
+"When you save the amount received, it is added to the IPD bill as a Cashless payment, so the bill's due goes down. Don't also enter it as \"Paid now\" on the bill.":"ಬಂದ ಮೊತ್ತ ಉಳಿಸಿದಾಗ ಅದು IPD ಬಿಲ್‌ಗೆ ಕ್ಯಾಶ್‌ಲೆಸ್ ಪಾವತಿಯಾಗಿ ಸೇರುತ್ತದೆ, ಬಿಲ್‌ನ ಬಾಕಿ ಕಡಿಮೆಯಾಗುತ್ತದೆ. ಅದನ್ನು ಬಿಲ್‌ನಲ್ಲಿ \"ಈಗ ಪಾವತಿಸಿದ್ದು\" ಎಂದು ಮತ್ತೆ ನಮೂದಿಸಬೇಡಿ.",
+"Lab tests, services and vaccines during this stay. Collect payment now: the IPD final bill can be made only when these have no dues.":"ಈ ವಾಸದ ಅವಧಿಯ ಲ್ಯಾಬ್ ಪರೀಕ್ಷೆ, ಸೇವೆ ಮತ್ತು ಲಸಿಕೆಗಳು. ಈಗ ಪಾವತಿ ಪಡೆಯಿರಿ: ಇವುಗಳಲ್ಲಿ ಬಾಕಿ ಇಲ್ಲದಿದ್ದಾಗ ಮಾತ್ರ IPD ಅಂತಿಮ ಬಿಲ್ ಮಾಡಬಹುದು.",
+"These go to reception for this patient's bill. Rates come from Settings → Other services. Nebulisation given from the medicine chart is added automatically.":"ಇವು ಈ ರೋಗಿಯ ಬಿಲ್‌ಗಾಗಿ ರಿಸೆಪ್ಷನ್‌ಗೆ ಹೋಗುತ್ತವೆ. ದರಗಳು ಸೆಟ್ಟಿಂಗ್ಸ್ → ಇತರ ಸೇವೆಗಳಿಂದ ಬರುತ್ತವೆ. ಔಷಧಿ ಚಾರ್ಟ್‌ನಿಂದ ನೀಡಿದ ನೆಬುಲೈಸೇಶನ್ ತಾನಾಗಿ ಸೇರುತ್ತದೆ.",
+/* side / top */
+"Mother & Child Care":"ತಾಯಿ ಮತ್ತು ಮಕ್ಕಳ ಆರೈಕೆ"
+});
+KN_PAT.push(
+ [/^To call back, (\d+)$/,"ಮರಳಿ ಕರೆ ಮಾಡಬೇಕು, $1"],[/^Given today, (\d+)$/,"ಇಂದು ನೀಡಿದ್ದು, $1"],[/^Dues, (₹[\d,]+)$/,"ಬಾಕಿ, $1"],
+ [/^(\d+) waiting · (\d+) seen$/,"$1 ಕಾಯುತ್ತಿದ್ದಾರೆ · $2 ನೋಡಲಾಗಿದೆ"],[/^Today: (\d+) admitted · (\d+) discharged$/,"ಇಂದು: $1 ದಾಖಲು · $2 ಡಿಸ್ಚಾರ್ಜ್"],
+ [/^(\d+) admissions? shown · (₹[\d,]+) due$/,"$1 ದಾಖಲಾತಿ ತೋರಿಸಲಾಗಿದೆ · $2 ಬಾಕಿ"],[/^(₹[\d,]+) due$/,"$1 ಬಾಕಿ"],[/^running (₹[\d,]+)$/,"ನಡೆಯುತ್ತಿರುವ $1"],
+ [/^Reported · (\d+) to send$/,"ರಿಪೋರ್ಟ್ ಆಗಿದೆ · $1 ಕಳುಹಿಸಬೇಕು"],[/^Ordered (.+)$/,"ಆದೇಶಿಸಿದ್ದು $1"],[/^(\d+) not yet billed(.*)$/,"$1 ಇನ್ನೂ ಬಿಲ್ ಆಗಿಲ್ಲ$2"],
+ [/^(\d+) d overdue$/,"$1 ದಿನ ತಡವಾಗಿದೆ"],[/^Discharged, final bill not made: (\d+)$/,"ಡಿಸ್ಚಾರ್ಜ್ ಆಗಿದೆ, ಅಂತಿಮ ಬಿಲ್ ಆಗಿಲ್ಲ: $1"],
+ [/^(\d+) services?, (\d+) lab tests? · (₹[\d,]+) so far$/,"$1 ಸೇವೆ, $2 ಲ್ಯಾಬ್ ಪರೀಕ್ಷೆ · ಇಲ್ಲಿಯವರೆಗೆ $3"],[/^Expenses paid from cash · (₹[\d,]+)$/,"ನಗದಿನಿಂದ ಪಾವತಿಸಿದ ಖರ್ಚು · $1"],
+ [/^No expenses this shift\..*$/,"ಈ ಶಿಫ್ಟ್‌ನಲ್ಲಿ ಖರ್ಚು ಇಲ್ಲ. ಡ್ರಾಯರ್‌ನಿಂದ ಮಾಡಿದ ಪ್ರತಿ ಪಾವತಿಯನ್ನು (ಟೀ, ಕೊರಿಯರ್, ಸ್ವಚ್ಛತೆ, ಸಣ್ಣ ಖರೀದಿ) ಸೇರಿಸಿ, ಆಗ ಡ್ರಾಯರ್ ನಗದು ಸರಿಹೊಂದುತ್ತದೆ."],
+ [/^Close shift · (.+) · Day shift \(9 AM–8 PM\)$/,"ಶಿಫ್ಟ್ ಮುಕ್ತಾಯ · $1 · ಹಗಲು ಶಿಫ್ಟ್ (ಬೆಳಿಗ್ಗೆ 9–ರಾತ್ರಿ 8)"],[/^Close shift · (.+) · Night shift \(8 PM–9 AM\)$/,"ಶಿಫ್ಟ್ ಮುಕ್ತಾಯ · $1 · ರಾತ್ರಿ ಶಿಫ್ಟ್ (ರಾತ್ರಿ 8–ಬೆಳಿಗ್ಗೆ 9)"],
+ [/^(\d+ \w{3} \d{4}) · Day shift \(9 AM–8 PM\)$/,"$1 · ಹಗಲು ಶಿಫ್ಟ್ (ಬೆಳಿಗ್ಗೆ 9–ರಾತ್ರಿ 8)"],[/^(\d+ \w{3} \d{4}) · Night shift \(8 PM–9 AM\)$/,"$1 · ರಾತ್ರಿ ಶಿಫ್ಟ್ (ರಾತ್ರಿ 8–ಬೆಳಿಗ್ಗೆ 9)"],
+ [/^(\d+) referrals?\. Added automatically from registration, OPD tokens and admissions\.$/,"$1 ರೆಫರಲ್. ನೋಂದಣಿ, OPD ಟೋಕನ್ ಮತ್ತು ದಾಖಲಾತಿಯಿಂದ ತಾನಾಗಿ ಸೇರುತ್ತವೆ."],
+ [/^Receive payment, bill (.+)$/,"ಪಾವತಿ ಸ್ವೀಕರಿಸಿ, ಬಿಲ್ $1"],[/^Return medicines · bill (.+)$/,"ಔಷಧಿ ಹಿಂತಿರುಗಿಸಿ · ಬಿಲ್ $1"],[/^(.+) · Beds$/,"$1 · ಬೆಡ್‌ಗಳು"],
+ [/^(\w+) · In (.+)$/,"$1 · $2 ನಲ್ಲಿ"],[/^(\w+) · Day (\d+)$/,"$1 · ದಿನ $2"],[/^Admit to bed (.+)$/,"ಬೆಡ್ $1 ಗೆ ದಾಖಲಿಸಿ"],[/^Admit (.+)$/,"$1 ಅವರನ್ನು ದಾಖಲಿಸಿ"],
+ [/^OPD token for (.+)$/,"$1 ಅವರಿಗೆ OPD ಟೋಕನ್"],[/^Follow-up for (.+)$/,"$1 ಅವರ ಫಾಲೋ-ಅಪ್"],[/^Add service, (.+)$/,"ಸೇವೆ ಸೇರಿಸಿ, $1"],[/^Order tests, (.+)$/,"ಪರೀಕ್ಷೆ ಆದೇಶಿಸಿ, $1"],
+ [/^Pharmacy sale, (.+)$/,"ಫಾರ್ಮಸಿ ಮಾರಾಟ, $1"],[/^Bill, (.+)$/,"ಬಿಲ್, $1"],[/^IPD interim bill, (.+)$/,"IPD ಮಧ್ಯಂತರ ಬಿಲ್, $1"],[/^Vaccines given, (.+)$/,"ನೀಡಿದ ಲಸಿಕೆಗಳು, $1"],
+ [/^Order lab tests · (.+)$/,"ಲ್ಯಾಬ್ ಪರೀಕ್ಷೆ ಆದೇಶಿಸಿ · $1"],[/^Add services · (.+)$/,"ಸೇವೆ ಸೇರಿಸಿ · $1"],[/^Lab & services bill, (.+)$/,"ಲ್ಯಾಬ್ ಮತ್ತು ಸೇವಾ ಬಿಲ್, $1"],
+ [/^Shift ward \/ bed · (.+)$/,"ವಾರ್ಡ್ / ಬೆಡ್ ಬದಲಿಸಿ · $1"],[/^Refer to specialist · (.+)$/,"ತಜ್ಞರಿಗೆ ರೆಫರ್ · $1"],[/^Collect sample · (.+)$/,"ಮಾದರಿ ಸಂಗ್ರಹಿಸಿ · $1"],
+ [/^No-due check · (.+)$/,"ಬಾಕಿ ಇಲ್ಲದ ಪರಿಶೀಲನೆ · $1"],[/^New claim · (.+)$/,"ಹೊಸ ಕ್ಲೇಮ್ · $1"],[/^Admitted: (.+)$/,"ದಾಖಲಾಗಿದ್ದಾರೆ: $1"],[/^Admitted (\w+)$/,"ದಾಖಲಾಗಿದ್ದಾರೆ $1"],
+ [/^Age: (.+)$/,"ವಯಸ್ಸು: $1"],[/^IP no (\w+) · (.+)$/,"IP ಸಂಖ್ಯೆ $1 · $2"],[/^Ref: (.+)$/,"ರೆಫರ್: $1"]
+);
+
 const knHas=t=>/[\u0C80-\u0CFF]/.test(t);
 function knText(t){const s=t.trim();if(!s||knHas(s))return null;if(KN[s])return t.replace(s,KN[s]);
  const m=s.match(/^(.*?)(\s·\s\d+|\s\(\d+\)|\s·\s[\d/]+)$/);if(m&&KN[m[1]])return t.replace(s,KN[m[1]]+m[2]);
