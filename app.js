@@ -3344,7 +3344,7 @@ async function sbSend(pid){const p=P(pid),ph=waNum(p.phone);if(!ph||ph.length<12
    5 minutes and when it comes back into view. When a newer version is out it shows a bar with a
    Refresh button, and refreshes by itself when it is safe: no form or dialog open, nothing being typed, and either the tab
    has just come back into view or no one has touched it for 2 minutes. */
-const APPV="20261229104012";
+const APPV="20261229105729";
 let UPD_NEW=false,UPD_ACT=Date.now();
 ["pointerdown","keydown","wheel","touchstart"].forEach(e=>addEventListener(e,()=>{UPD_ACT=Date.now()},{passive:true,capture:true}));
 async function updCheck(){if(UPD_NEW||APPV.startsWith("__"))return;try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(j&&j.v&&j.v!==APPV){UPD_NEW=true;updBar();updTry(false)}}catch(e){}}
@@ -4817,17 +4817,29 @@ const KN={
 "Collect sample":"ಮಾದರಿ ಸಂಗ್ರಹಿಸಿ","Print report":"ವರದಿ ಪ್ರಿಂಟ್","Mark sent":"ಕಳುಹಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ","Not sent yet":"ಇನ್ನೂ ಕಳುಹಿಸಿಲ್ಲ","Save for verification":"ಪರಿಶೀಲನೆಗೆ ಉಳಿಸಿ",
 "Results":"ಫಲಿತಾಂಶಗಳು","Result":"ಫಲಿತಾಂಶ","Normal range":"ಸಾಮಾನ್ಯ ಮಟ್ಟ","Register patient":"ರೋಗಿ ನೋಂದಣಿ","Give token":"ಟೋಕನ್ ಕೊಡಿ","Save & print":"ಉಳಿಸಿ ಮತ್ತು ಪ್ರಿಂಟ್",
 "Save bill":"ಬಿಲ್ ಉಳಿಸಿ","Add charge":"ಶುಲ್ಕ ಸೇರಿಸಿ","Discount ₹":"ರಿಯಾಯಿತಿ ₹","Paid by":"ಪಾವತಿ ವಿಧಾನ","Log call":"ಕರೆ ದಾಖಲಿಸಿ","Recent calls":"ಇತ್ತೀಚಿನ ಕರೆಗಳು",
-"Count cash and close this shift":"ನಗದು ಎಣಿಸಿ ಈ ಶಿಫ್ಟ್ ಮುಗಿಸಿ","Visit type":"ಭೇಟಿಯ ವಿಧ","Complaint":"ದೂರು","Fee ₹":"ಶುಲ್ಕ ₹"
+"Count cash and close this shift":"ನಗದು ಎಣಿಸಿ ಈ ಶಿಫ್ಟ್ ಮುಗಿಸಿ","Visit type":"ಭೇಟಿಯ ವಿಧ","Complaint":"ದೂರು","Fee ₹":"ಶುಲ್ಕ ₹",
+/* expenses (administrator) */
+"Expenses":"ಖರ್ಚುಗಳು","+ Add expense":"+ ಖರ್ಚು ಸೇರಿಸಿ","Add expense":"ಖರ್ಚು ಸೇರಿಸಿ","Save expense":"ಖರ್ಚು ಉಳಿಸಿ","Download for Excel":"Excel ಗೆ ಡೌನ್‌ಲೋಡ್","Edit categories":"ವರ್ಗಗಳನ್ನು ಬದಲಿಸಿ",
+"Expense categories":"ಖರ್ಚಿನ ವರ್ಗಗಳು","One category per line":"ಪ್ರತಿ ಸಾಲಿಗೆ ಒಂದು ವರ್ಗ","Cancel expense":"ಖರ್ಚು ರದ್ದುಮಾಡಿ","Why cancel it?":"ಏಕೆ ರದ್ದುಮಾಡುತ್ತಿದ್ದೀರಿ?","Cancelled":"ರದ್ದಾಗಿದೆ",
+"Bills paid by UPI, bank, cheque or office cash. Cash from the reception drawer is entered in Close my shift.":"UPI, ಬ್ಯಾಂಕ್, ಚೆಕ್ ಅಥವಾ ಕಚೇರಿ ನಗದಿನಿಂದ ಪಾವತಿಸಿದ ಬಿಲ್‌ಗಳು. ರಿಸೆಪ್ಷನ್ ಡ್ರಾಯರ್‌ನ ನಗದನ್ನು Close my shift ನಲ್ಲಿ ದಾಖಲಿಸಿ.",
+"expenses this month":"ಈ ತಿಂಗಳ ಖರ್ಚು","cash from reception drawer":"ರಿಸೆಪ್ಷನ್ ಡ್ರಾಯರ್‌ನ ನಗದು","total spent":"ಒಟ್ಟು ಖರ್ಚು","By category":"ವರ್ಗವಾರು","Category":"ವರ್ಗ","Entries":"ನಮೂದುಗಳು",
+"Cash from reception drawer (shift closings)":"ರಿಸೆಪ್ಷನ್ ಡ್ರಾಯರ್‌ನ ನಗದು (ಶಿಫ್ಟ್ ಮುಕ್ತಾಯ)","Amount ₹":"ಮೊತ್ತ ₹","Paid to":"ಯಾರಿಗೆ ಪಾವತಿ","Bill number":"ಬಿಲ್ ಸಂಖ್ಯೆ",
+"UPI":"UPI","Bank transfer":"ಬ್ಯಾಂಕ್ ವರ್ಗಾವಣೆ","Cheque":"ಚೆಕ್","Cash (office)":"ನಗದು (ಕಚೇರಿ)",
+"Stationery & printing":"ಸ್ಟೇಷನರಿ ಮತ್ತು ಮುದ್ರಣ","Housekeeping supplies":"ಸ್ವಚ್ಛತಾ ಸಾಮಗ್ರಿಗಳು","Electricity":"ವಿದ್ಯುತ್","Water":"ನೀರು","Rent":"ಬಾಡಿಗೆ","Internet & phone":"ಇಂಟರ್ನೆಟ್ ಮತ್ತು ಫೋನ್",
+"Repairs & maintenance":"ದುರಸ್ತಿ ಮತ್ತು ನಿರ್ವಹಣೆ","Equipment purchase":"ಉಪಕರಣ ಖರೀದಿ","Medical gases (oxygen)":"ವೈದ್ಯಕೀಯ ಅನಿಲ (ಆಮ್ಲಜನಕ)","Laundry":"ಲಾಂಡ್ರಿ","Biomedical waste":"ಜೈವಿಕ ವೈದ್ಯಕೀಯ ತ್ಯಾಜ್ಯ",
+"Advertising":"ಜಾಹೀರಾತು","Professional fees (CA, lawyer)":"ವೃತ್ತಿಪರ ಶುಲ್ಕ (CA, ವಕೀಲ)","Taxes & licences":"ತೆರಿಗೆ ಮತ್ತು ಪರವಾನಗಿ","Other":"ಇತರೆ",
+/* menu groups */
+"Billing & services":"ಬಿಲ್ಲಿಂಗ್ ಮತ್ತು ಸೇವೆಗಳು","Families & records":"ಕುಟುಂಬಗಳು ಮತ್ತು ದಾಖಲೆಗಳು","Hospital upkeep":"ಆಸ್ಪತ್ರೆ ನಿರ್ವಹಣೆ","Staff & admin":"ಸಿಬ್ಬಂದಿ ಮತ್ತು ಆಡಳಿತ","Inpatients":"ಒಳರೋಗಿಗಳು","Expense cancelled":"ಖರ್ಚು ರದ್ದಾಗಿದೆ","Categories saved":"ವರ್ಗಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ","Packages":"ಪ್ಯಾಕೇಜುಗಳು"
 };
 const KN_PAT=[[/^(\d+) overdue$/,"$1 ತಡವಾಗಿದೆ"],[/^(\d+) due now$/,"$1 ಈಗ ಕೊಡಿ"],[/^(\d+) of (\d+)$/,"$2 ರಲ್ಲಿ $1"],[/^(\d+) of (\d+) in use$/,"$2 ರಲ್ಲಿ $1 ಬಳಕೆಯಲ್ಲಿ"],
  [/^(\d+) medicines? not sent to pharmacy yet: (.*)$/,"$1 ಔಷಧಿ ಇನ್ನೂ ಫಾರ್ಮಸಿಗೆ ಕಳುಹಿಸಿಲ್ಲ: $2"],[/^Nothing to give now: (.*)$/,"ಈಗ ಕೊಡಲು ಏನೂ ಇಲ್ಲ: $1"],
- [/^Due (₹[\d,]+)$/,"ಬಾಕಿ $1"],[/^Sent (.*) by (.*)$/,"ಕಳುಹಿಸಿದ್ದು $1 · $2"],[/^Given: (.*)$/,"ನೀಡಿದ್ದು: $1"],[/^Ward indents waiting, (\d+)$/,"ಕಾಯುತ್ತಿರುವ ವಾರ್ಡ್ ಇಂಡೆಂಟ್‌ಗಳು, $1"],[/^Counter sales today, (.*)$/,"ಇಂದಿನ ಕೌಂಟರ್ ಮಾರಾಟ, $1"],[/^Taken back: (.*)$/,"ಹಿಂಪಡೆದದ್ದು: $1"]];
+ [/^Due (₹[\d,]+)$/,"ಬಾಕಿ $1"],[/^No expenses entered for (.*)\.$/,"$1 ಕ್ಕೆ ಯಾವುದೇ ಖರ್ಚು ದಾಖಲಾಗಿಲ್ಲ."],[/^· added by (.*)$/,"· ಸೇರಿಸಿದವರು $1"],[/^Date \*$/,"ದಿನಾಂಕ *"],[/^Expense of (₹[\d,]+) saved$/,"$1 ಖರ್ಚು ಉಳಿಸಲಾಗಿದೆ"],[/^Amount ₹ \*$/,"ಮೊತ್ತ ₹ *"],[/^Sent (.*) by (.*)$/,"ಕಳುಹಿಸಿದ್ದು $1 · $2"],[/^Given: (.*)$/,"ನೀಡಿದ್ದು: $1"],[/^Ward indents waiting, (\d+)$/,"ಕಾಯುತ್ತಿರುವ ವಾರ್ಡ್ ಇಂಡೆಂಟ್‌ಗಳು, $1"],[/^Counter sales today, (.*)$/,"ಇಂದಿನ ಕೌಂಟರ್ ಮಾರಾಟ, $1"],[/^Taken back: (.*)$/,"ಹಿಂಪಡೆದದ್ದು: $1"]];
 const knHas=t=>/[\u0C80-\u0CFF]/.test(t);
 function knText(t){const s=t.trim();if(!s||knHas(s))return null;if(KN[s])return t.replace(s,KN[s]);
  const m=s.match(/^(.*?)(\s·\s\d+|\s\(\d+\)|\s·\s[\d/]+)$/);if(m&&KN[m[1]])return t.replace(s,KN[m[1]]+m[2]);
  for(const [re,r] of KN_PAT)if(re.test(s))return t.replace(s,s.replace(re,r));return null}
 const LANG_ROLES=["receptionist","nurse","labtech","pharmacist"];
-const langOk=()=>{try{return !!ME&&!isAdmin()&&LANG_ROLES.includes(ME.role)}catch(e){return false}};
+const langOk=()=>{try{return !!ME&&(isAdmin()||LANG_ROLES.includes(ME.role))}catch(e){return false}};
 const langKn=()=>{try{return langOk()&&localStorage.getItem("hmsLang")==="kn"}catch(e){return false}};
 function knNode(root){if(!langKn()||!root)return;
  const skip=e=>e&&e.closest&&e.closest("script,style,textarea,iframe,[data-noi18n],.nm,.pn");
@@ -5193,13 +5205,13 @@ function expxView(){const m=EX.m||today().slice(0,7);EX.m=m;
  const drawer=all("expenses").filter(e=>!e.void&&String(e.date).slice(0,7)===m),dt=r2(drawer.reduce((s,e)=>s+num(e.amt),0));
  const by={};live.forEach(x=>{(by[x.cat]=by[x.cat]||[]).push(x)});
  const cats=Object.keys(by).sort((a,b)=>by[b].reduce((s,x)=>s+num(x.amt),0)-by[a].reduce((s,x)=>s+num(x.amt),0));
- const row=x=>`<div class="li"${x.void?' style="opacity:.55"':""}><div class="sp"><b>${inr(x.amt)}</b> · ${esc(fd(x.date))} · ${esc(x.mode||"")}${x.to?" · "+esc(x.to):""}${x.bill?" · Bill "+esc(x.bill):""}<div class="s">${esc(x.note||"")}${x.eBy?` · added by ${esc(x.eBy)}`:""}${x.void?` · <b>Cancelled</b> by ${esc(x.voidBy||"")}: ${esc(x.voidWhy||"")}`:""}</div></div>${x.void?"":`<div>${btn("expxVoid","Cancel",x.id)}</div>`}</div>`;
- const mon=new Date(m+"-01T00:00").toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+ const row=x=>`<div class="li"${x.void?' style="opacity:.55"':""}><div class="sp"><b>${inr(x.amt)}</b> · ${esc(fd(x.date))} · <span>${esc(x.mode||"")}</span>${x.to?" · "+esc(x.to):""}${x.bill?" · Bill "+esc(x.bill):""}<div class="s">${esc(x.note||"")}${x.eBy?` · added by ${esc(x.eBy)}`:""}${x.void?` · <b>Cancelled</b> by ${esc(x.voidBy||"")}: ${esc(x.voidWhy||"")}`:""}</div></div>${x.void?"":`<div>${btn("expxVoid","Cancel",x.id)}</div>`}</div>`;
+ const mon=new Date(m+"-01T00:00").toLocaleDateString(langKn()?"kn-IN":"en-IN",{month:"long",year:"numeric"});
  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div><h1>Expenses</h1><small>Bills paid by UPI, bank, cheque or office cash. Cash from the reception drawer is entered in Close my shift.</small></div>
  <div class="row" style="gap:8px;flex-wrap:wrap">${btn("expxAdd","+ Add expense","","p")}${btn("expxCsv","Download for Excel")}${btn("expxCats","Edit categories")}</div></div>
  <div class="row" style="gap:8px;align-items:center;margin-top:10px">${btn("expxMon","‹","-1")}<b style="min-width:150px;text-align:center">${esc(mon)}</b>${btn("expxMon","›","1")}</div>
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px"><div style="background:#dbe6ff;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;color:#241a10"><b style="font-size:1.5em">${inr(tot)}</b><span>expenses this month</span></div><div style="background:#cdeedd;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;color:#241a10"><b style="font-size:1.5em">${inr(dt)}</b><span>cash from reception drawer</span></div><div style="background:#ffe7a6;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;color:#241a10"><b style="font-size:1.5em">${inr(r2(tot+dt))}</b><span>total spent</span></div></div>
- <h2 class="sec">By category</h2>${cats.length||dt?`<table class="tbl"><tr><th>Category</th><th class="r">Entries</th><th class="r">Amount</th></tr>${cats.map(c=>{const s=r2(by[c].reduce((a,x)=>a+num(x.amt),0));return `<tr data-a="expxOpen" data-id="${esc(c)}" style="cursor:pointer"><td>${EX.open===c?"▾":"▸"} ${esc(c)}</td><td class="r">${by[c].length}</td><td class="r">${inr(s)}</td></tr>${EX.open===c?`<tr><td colspan="3">${by[c].map(row).join("")}</td></tr>`:""}`}).join("")}
+ <h2 class="sec">By category</h2>${cats.length||dt?`<table class="tbl"><tr><th>Category</th><th class="r">Entries</th><th class="r">Amount</th></tr>${cats.map(c=>{const s=r2(by[c].reduce((a,x)=>a+num(x.amt),0));return `<tr data-a="expxOpen" data-id="${esc(c)}" style="cursor:pointer"><td><span>${EX.open===c?"▾":"▸"}</span> <span>${esc(c)}</span></td><td class="r">${by[c].length}</td><td class="r">${inr(s)}</td></tr>${EX.open===c?`<tr><td colspan="3">${by[c].map(row).join("")}</td></tr>`:""}`}).join("")}
  ${dt?`<tr><td>Cash from reception drawer (shift closings)</td><td class="r">${drawer.length}</td><td class="r">${inr(dt)}</td></tr>`:""}<tr><td><b>Total</b></td><td></td><td class="r"><b>${inr(r2(tot+dt))}</b></td></tr></table>`:`<p class="empty">No expenses entered for ${esc(mon)}.</p>`}
  ${L.filter(x=>x.void).length?`<h2 class="sec">Cancelled</h2>${L.filter(x=>x.void).map(row).join("")}`:""}</div>`}
 function expxAdd(){const c=expxCats();
