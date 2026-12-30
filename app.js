@@ -3344,7 +3344,7 @@ async function sbSend(pid){const p=P(pid),ph=waNum(p.phone);if(!ph||ph.length<12
    5 minutes and when it comes back into view. When a newer version is out it shows a bar with a
    Refresh button, and refreshes by itself when it is safe: no form or dialog open, nothing being typed, and either the tab
    has just come back into view or no one has touched it for 2 minutes. */
-const APPV="20261230111253";
+const APPV="20261230113144";
 let UPD_NEW=false,UPD_ACT=Date.now();
 ["pointerdown","keydown","wheel","touchstart"].forEach(e=>addEventListener(e,()=>{UPD_ACT=Date.now()},{passive:true,capture:true}));
 async function updCheck(){if(UPD_NEW||APPV.startsWith("__"))return;try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(j&&j.v&&j.v!==APPV){UPD_NEW=true;updBar();updTry(false)}}catch(e){}}
@@ -6219,7 +6219,7 @@ Object.assign(KN,{"Profile":"ಪ್ರೊಫೈಲ್","Attendance, last 12 mont
    results by doctor (referrals, IP, NICU, bill value) and doctors who stopped referring. */
 const PRO={tab:"today",refs:[],vis:[],plan:{},mon:"",q:"",loaded:false,con:0,adm:{mon:"",who:"",pros:[],vis:[],plan:[],loaded:false}};
 const proIsMe=()=>{try{return !!ME&&ME.role==="pro"}catch(e){return false}};
-const PRO_TYPES=["","RMP","MBBS","Specialist (MD/DCH/DGO)","Hospital / nursing home","ASHA / Anganwadi","Other"];
+const PRO_TYPES=["","RMP","MBBS","Specialist","Hospital","ASHA","Other"];
 const proRef=id=>PRO.refs.find(x=>x.id===id)||(D.refs&&D.refs[id])||null;
 const proRefName=id=>{const r=proRef(id);return r?"Dr. "+r.name:"(removed doctor)"};
 const proWhere=r=>[r.clinic,r.place].filter(Boolean).join(", ");
@@ -6265,7 +6265,7 @@ async function proLoad(){
 }
 function proDraw(){
   if(!proIsMe())return;
-  $("#topbar").innerHTML=`<h2 class="ttl">PRO visits</h2><span class="sp"></span>${langBtn()}<button class="b" data-a="lvMine">Leave</button><button class="b" data-a="chpw">Password</button><button class="b" data-a="signout">Sign out</button>`;
+  $("#topbar").innerHTML=`<h2 class="ttl" style="flex:0 0 auto">PRO</h2><span class="sp"></span>${langBtn()}<button class="b" data-a="lvMine">Leave</button><button class="b" data-a="chpw">Password</button><button class="b" data-a="signout">Sign out</button>`;
   $("#note").hidden=true;
   const tb=[["today","Today"],["plan","Plan"],["docs","Doctors"]].map(([k,l])=>`<button class="b ${PRO.tab===k?"p":""}" data-a="proTab" data-id="${k}">${l}</button>`).join("");
   $("#main").innerHTML=`<nav class="protabs">${tb}</nav>`+(!PRO.loaded?`<p class="s">Loading…</p>`:PRO.tab==="plan"?proPlanView():PRO.tab==="docs"?proDocsView():proTodayView());
@@ -6316,17 +6316,17 @@ function proDocsView(){
   const L=PRO.refs.filter(r=>!q||[r.name,r.clinic,r.place,r.dtype].join(" ").toLowerCase().includes(q));
   return `<h1 class="top">Referring doctors</h1><div class="row"><input id="proq" value="${esc(PRO.q)}" placeholder="Search name, clinic or place" style="flex:1 1 220px;min-height:44px"><button class="b p" data-a="proDoc">Add new doctor</button></div>
   <p class="s">${L.length} doctor${L.length===1?"":"s"}</p>
-  ${L.map(r=>`<div class="li"><div class="sp"><b>Dr. ${esc(r.name)}</b> ${r.dtype?`<span class="tag">${esc(r.dtype)}</span>`:""}<div class="s">${esc(proWhere(r))} ${tel(r.phone)}</div><div class="s">${last[r.id]?"Last visit "+esc(fd(String(last[r.id]).slice(0,10))):"Not visited in the last 2 months"}</div></div><button class="b" data-a="proDoc" data-id="${esc(r.id)}">Edit</button></div>`).join("")||`<p class="empty">No doctors found.</p>`}`;
+  ${L.map(r=>`<div class="li"><div class="sp" style="min-width:0;flex:1 1 0"><b>Dr. ${esc(r.name)}</b> ${r.dtype?`<span class="tag">${esc(r.dtype)}</span>`:""}<div class="s">${esc(proWhere(r))} ${tel(r.phone)}</div><div class="s">${last[r.id]?"Last visit "+esc(fd(String(last[r.id]).slice(0,10))):"Not visited in the last 2 months"}</div></div><button class="b" data-a="proDoc" data-id="${esc(r.id)}">Edit</button></div>`).join("")||`<p class="empty">No doctors found.</p>`}`;
 }
 function proPlanView(){
   const t=today();if(!PRO.mon)PRO.mon=t.slice(0,7);
   const m=PRO.mon,ds=proMonDays(m),first=parse(ds[0]).getDay(),pad=(first+6)%7,cnt=ds.filter(d=>(PRO.plan[d]||[]).length).length;
   const wk=[0,0,0,0,0,0];ds.forEach((d,i)=>{if((PRO.plan[d]||[]).length)wk[Math.floor((i+pad)/7)]++});
-  const cells=[...Array(pad)].map(()=>`<div class="c e"></div>`).concat(ds.map(d=>{const p=PRO.plan[d]||[],v=PRO.vis.filter(x=>x.d===d).length,fut=d>t,cls=["c",p.length?"pl":"",d===t?"td":"",d<t?"ps":""].join(" "),inner=`<b>${+d.slice(8)}</b>${p.length?`<small>${p.length} planned</small>`:""}${v?`<small class="prook">✓ ${v}</small>`:""}`;return fut?`<button class="${cls}" data-a="proDay" data-id="${d}">${inner}</button>`:`<div class="${cls}">${inner}</div>`}));
+  const cells=[...Array(pad)].map(()=>`<div class="c e"></div>`).concat(ds.map(d=>{const p=PRO.plan[d]||[],v=PRO.vis.filter(x=>x.d===d).length,fut=d>t,cls=["c",p.length?"pl":"",d===t?"td":"",d<t?"ps":""].join(" "),inner=`<b>${+d.slice(8)}</b>${p.length?`<small>● ${p.length}</small>`:""}${v?`<small class="prook">✓ ${v}</small>`:""}`;return fut?`<button class="${cls}" data-a="proDay" data-id="${d}">${inner}</button>`:`<div class="${cls}">${inner}</div>`}));
   return `<h1 class="top">Visit plan</h1>
   <div class="row"><button class="b" data-a="proMon" data-id="-1">‹ Previous</button><h2 class="sp" style="text-align:center;margin:0">${esc(proMonName(m))}</h2><button class="b" data-a="proMon" data-id="1">Next ›</button></div>
   <p class="s">Tap a future day to choose the doctors you will visit. Plan 3 field days a week. Past days cannot be changed.</p>
-  <p><b>${cnt}</b> field day${cnt===1?"":"s"} planned this month${wk.some(x=>x)?" · per week: "+wk.slice(0,Math.ceil((ds.length+pad)/7)).join(", "):""}</p>
+  <p><b>${cnt}</b> field day${cnt===1?"":"s"} planned this month. <small>● = doctors planned, ✓ = doctors visited</small></p>
   <div class="procal">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<div class="h">${x}</div>`).join("")}${cells.join("")}</div>`;
 }
 function proDayForm(d){
@@ -6401,7 +6401,7 @@ Object.assign(KN,{
 "This doctor is already in the list.":"ಈ ವೈದ್ಯರು ಈಗಾಗಲೇ ಪಟ್ಟಿಯಲ್ಲಿದ್ದಾರೆ.","Not visited in the last 2 months":"ಕಳೆದ 2 ತಿಂಗಳಲ್ಲಿ ಭೇಟಿ ಇಲ್ಲ","No doctors found.":"ವೈದ್ಯರು ಸಿಗಲಿಲ್ಲ.",
 "Visit plan":"ಭೇಟಿ ಯೋಜನೆ","‹ Previous":"‹ ಹಿಂದಿನ","Next ›":"ಮುಂದಿನ ›","Doctors to visit":"ಭೇಟಿ ನೀಡಬೇಕಾದ ವೈದ್ಯರು","Save plan":"ಯೋಜನೆ ಉಳಿಸಿ",
 "Past days cannot be changed.":"ಹಿಂದಿನ ದಿನಗಳನ್ನು ಬದಲಿಸಲು ಆಗದು.","Add doctors first in the Doctors tab.":"ಮೊದಲು ವೈದ್ಯರು ಟ್ಯಾಬ್‌ನಲ್ಲಿ ವೈದ್ಯರನ್ನು ಸೇರಿಸಿ.","Day cleared":"ದಿನ ಖಾಲಿ ಮಾಡಲಾಗಿದೆ",
-"Mon":"ಸೋಮ","Tue":"ಮಂಗಳ","Wed":"ಬುಧ","Thu":"ಗುರು","Fri":"ಶುಕ್ರ","Sat":"ಶನಿ","Sun":"ಭಾನು","Leave":"ರಜೆ","Password":"ಪಾಸ್‌ವರ್ಡ್","Sign out":"ಸೈನ್ ಔಟ್",
+"● = doctors planned, ✓ = doctors visited":"● = ಯೋಜಿತ ವೈದ್ಯರು, ✓ = ಭೇಟಿಯಾದ ವೈದ್ಯರು","PRO":"PRO","Mon":"ಸೋಮ","Tue":"ಮಂಗಳ","Wed":"ಬುಧ","Thu":"ಗುರು","Fri":"ಶುಕ್ರ","Sat":"ಶನಿ","Sun":"ಭಾನು","Leave":"ರಜೆ","Password":"ಪಾಸ್‌ವರ್ಡ್","Sign out":"ಸೈನ್ ಔಟ್",
 "Tap a future day to choose the doctors you will visit. Plan 3 field days a week. Past days cannot be changed.":"ನೀವು ಭೇಟಿ ನೀಡುವ ವೈದ್ಯರನ್ನು ಆರಿಸಲು ಮುಂದಿನ ದಿನವನ್ನು ಒತ್ತಿ. ವಾರಕ್ಕೆ 3 ಫೀಲ್ಡ್ ದಿನಗಳನ್ನು ಯೋಜಿಸಿ. ಹಿಂದಿನ ದಿನಗಳನ್ನು ಬದಲಿಸಲು ಆಗದು.",
 "Location is blocked. Allow location for this site in the phone settings, then try again.":"ಸ್ಥಳ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಈ ಸೈಟ್‌ಗೆ ಸ್ಥಳ ಅನುಮತಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
 "Could not find your location. Step outside or near a window and try again.":"ನಿಮ್ಮ ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ. ಹೊರಗೆ ಅಥವಾ ಕಿಟಕಿಯ ಬಳಿ ಬಂದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
