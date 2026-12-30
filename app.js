@@ -3344,7 +3344,7 @@ async function sbSend(pid){const p=P(pid),ph=waNum(p.phone);if(!ph||ph.length<12
    5 minutes and when it comes back into view. When a newer version is out it shows a bar with a
    Refresh button, and refreshes by itself when it is safe: no form or dialog open, nothing being typed, and either the tab
    has just come back into view or no one has touched it for 2 minutes. */
-const APPV="20261230113144";
+const APPV="20261230115158";
 let UPD_NEW=false,UPD_ACT=Date.now();
 ["pointerdown","keydown","wheel","touchstart"].forEach(e=>addEventListener(e,()=>{UPD_ACT=Date.now()},{passive:true,capture:true}));
 async function updCheck(){if(UPD_NEW||APPV.startsWith("__"))return;try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(j&&j.v&&j.v!==APPV){UPD_NEW=true;updBar();updTry(false)}}catch(e){}}
@@ -6418,6 +6418,64 @@ try{OLDV.pro=["admissions","referrals"]}catch(e){}
 try{Object.assign(WAK,{ref_pro:"Doctor: PRO thank-you"})}catch(e){}
 if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{try{if(e.data&&e.data.go==="pro"&&isAdmin())go("pro")}catch(x){}});
 setTimeout(()=>{try{if(/[?&]go=pro/.test(location.search)&&isAdmin()){go("pro");history.replaceState(null,"",location.pathname)}}catch(e){}},5200);
+
+/* ---- Quick referring-doctor picker (30 Dec 2026) ----
+   Any "Referring doctor" box (registration, OPD visit, admission) and the PRO's "Check in at another doctor" box:
+   type 2+ letters of the name, village, clinic or 3+ digits of the phone; a list shows Dr. name · clinic, village · phone.
+   Tapping one fills the name and, where the form has them, clinic, village and mobile. A new name can still be typed. */
+const RP = { el: null, box: null, items: [] };
+const rpOn = el => !!el && el.tagName === "INPUT" && !!el.closest("dialog") && (el.name === "refby" || el.id === "r_refby" || el.id === "f_refby" || (el.name === "doc" && (() => { try { return proIsMe() } catch (e) { return false } })()));
+const rpDocs = () => Object.values(D.refs || {}).filter(r => r && r.name && !r.merged);
+const rpDig = s => String(s || "").replace(/\D/g, "");
+function rpFind(q0) {
+  const q = String(q0 || "").trim().toLowerCase().replace(/^dr\.?\s*/, "").replace(/\s*·.*$/, "");
+  if (q.length < 2) return [];
+  const qd = rpDig(q), toks = q.split(/\s+/).filter(Boolean);
+  return rpDocs().map(r => {
+    const n = capName(r.name).toLowerCase(), hay = [n, String(r.place || "").toLowerCase(), String(r.clinic || "").toLowerCase()].join(" ");
+    let sc = 0;
+    if (qd.length >= 3 && qd.length === q.replace(/\s/g, "").length) { if (rpDig(r.phone).includes(qd)) sc = 3 }
+    else if (toks.every(t => hay.includes(t))) sc = n.startsWith(q) ? 5 : n.split(" ").some(w => w.startsWith(toks[0])) ? 4 : 2;
+    return [sc, r];
+  }).filter(x => x[0]).sort((a, b) => b[0] - a[0] || String(a[1].name).localeCompare(String(b[1].name))).slice(0, 8).map(x => x[1]);
+}
+function rpHide() { if (RP.box) RP.box.remove(); RP.box = null; RP.items = [] }
+function rpShow(el) {
+  const v = el.value, L = rpFind(v), isDoc = el.name === "doc";
+  rpHide();
+  if (String(v).trim().replace(/^dr\.?\s*/i, "").length < 2) return;
+  const exact = L.some(r => capName(r.name).toLowerCase() === capName(v).toLowerCase());
+  if (!L.length && isDoc) { /* PRO: nothing to add here */ }
+  const dlg = el.closest("dialog"), rc = el.getBoundingClientRect(), box = document.createElement("div");
+  box.className = "rpbox";
+  box.style.cssText = `position:fixed;left:${Math.round(rc.left)}px;top:${Math.round(rc.bottom + 2)}px;width:${Math.round(Math.max(rc.width, 260))}px;max-height:${Math.max(160, Math.round(innerHeight - rc.bottom - 16))}px;overflow:auto;z-index:2147483000;background:#fff;border:1px solid #d9d4c7;border-radius:12px;box-shadow:0 8px 24px #0002;padding:4px`;
+  RP.items = L;
+  box.innerHTML = L.map((r, i) => `<button type="button" data-rpi="${i}" style="display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:9px;font:inherit;cursor:pointer;line-height:1.3"><b>Dr. ${esc(r.name)}</b><br><small style="opacity:.75">${esc([r.clinic, r.place].filter(Boolean).join(", "))}${r.phone ? " · " + esc(r.phone) : ` · <span style="color:var(--bad,#b3261e)">no phone</span>`}</small></button>`).join("")
+    + (isDoc ? (L.length ? "" : `<div style="padding:9px 10px"><small>Not in the list? Close this and tap Add new doctor.</small></div>`)
+      : (exact || L.length ? "" : `<div style="padding:9px 10px;border-top:${L.length ? "1px solid #eee" : "0"}"><small>New doctor? Keep typing the full name; it is added when you save.</small></div>`));
+  (dlg || document.body).append(box);
+  RP.box = box; RP.el = el;
+}
+function rpPick(i) {
+  const r = RP.items[i], el = RP.el; if (!r || !el) return;
+  const set = (e, v) => { if (!e) return; e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })) };
+  if (el.name === "doc") set(el, "Dr. " + r.name + (r.place ? " · " + r.place : ""));
+  else {
+    set(el, capName(r.name));
+    const f = el.closest("form") || el.closest("dialog");
+    if (f) { const q = n => f.querySelector(`[name="${n}"],#r_${n},#f_${n}`); if (r.clinic) set(q("refclinic"), r.clinic); if (r.place) set(q("refplace"), r.place); if (r.phone) set(q("refphone"), r.phone) }
+  }
+  rpHide();
+  try { const f = el.closest("form"); const nx = f && [...f.querySelectorAll("input,select,textarea")].find(x => x !== el && x.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING && !x.value); if (nx && el.name !== "doc") nx.focus(); } catch (e) { }
+}
+document.addEventListener("focusin", e => { const el = e.target; if (rpOn(el)) { if (el.hasAttribute("list")) el.removeAttribute("list"); rpShow(el) } });
+document.addEventListener("input", e => { if (rpOn(e.target) && e.isTrusted !== false) rpShow(e.target) });
+document.addEventListener("focusout", e => { if (rpOn(e.target)) setTimeout(() => { if (RP.box && !RP.box.contains(document.activeElement)) rpHide() }, 180) });
+document.addEventListener("pointerdown", e => { const b = e.target.closest && e.target.closest("[data-rpi]"); if (b) { e.preventDefault(); rpPick(+b.dataset.rpi) } else if (RP.box && !RP.box.contains(e.target) && e.target !== RP.el) rpHide() }, true);
+document.addEventListener("keydown", e => { if (!RP.box || e.target !== RP.el) return; if (e.key === "Escape") { rpHide(); e.stopPropagation() } else if (e.key === "Enter" && RP.items.length === 1) { e.preventDefault(); rpPick(0) } });
+window.addEventListener("resize", rpHide);
+document.addEventListener("scroll", e => { if (RP.box && !RP.box.contains(e.target)) rpHide() }, true);
+Object.assign(KN, { "no phone": "ಫೋನ್ ಇಲ್ಲ", "New doctor? Keep typing the full name; it is added when you save.": "ಹೊಸ ವೈದ್ಯರೇ? ಪೂರ್ತಿ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ; ಉಳಿಸಿದಾಗ ಸೇರುತ್ತದೆ.", "Not in the list? Close this and tap Add new doctor.": "ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲವೇ? ಇದನ್ನು ಮುಚ್ಚಿ ಹೊಸ ವೈದ್ಯರನ್ನು ಸೇರಿಸಿ ಒತ್ತಿ." });
 
 window.startApp=()=>{if(proIsMe()){proApp();return}boot();setTimeout(dutyEndLoad,1200)};
 window.iregF=()=>{const q=($("#iregq")?.value||"").toLowerCase().trim(),m=$("#iregm")?.value||"";let n=0;document.querySelectorAll("#ireg [data-t]").forEach(e=>{const on=(!q||q.split(/\s+/).every(w=>e.dataset.t.includes(w)))&&(!m||e.dataset.m===m);e.hidden=!on;n+=on});const c=$("#iregn");if(c)c.textContent=n+" record"+(n===1?"":"s")};document.addEventListener("input",e=>{if(e.target.id==="iregq")iregF()});document.addEventListener("change",e=>{if(e.target.id==="iregm")iregF()});
